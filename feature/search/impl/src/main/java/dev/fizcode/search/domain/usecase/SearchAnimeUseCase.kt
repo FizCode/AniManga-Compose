@@ -1,0 +1,20 @@
+package dev.fizcode.search.domain.usecase
+
+import dev.fizcode.common.base.callhandler.DomainNetworkState
+import dev.fizcode.search.domain.model.SearchAnimeDomainModel
+import dev.fizcode.search.domain.repository.SearchRepository
+
+internal class SearchAnimeUseCase(
+    private val searchRepository: SearchRepository
+) {
+
+    suspend operator fun invoke(
+        query: String,
+        limit: Int
+    ): DomainNetworkState<SearchAnimeDomainModel> {
+        return searchRepository.searchAnime(
+            query = query,
+            limit = limit
+        )
+    }
+}

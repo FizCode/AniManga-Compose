@@ -1,0 +1,45 @@
+package dev.fizcode.dashboard.model
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation3.runtime.NavKey
+import dev.fizcode.anime.api.AnimeRoute
+import dev.fizcode.bookmark.api.BookmarkRoute
+import dev.fizcode.dashboard.util.Constant
+import dev.fizcode.designsystem.icon.CustomIcon
+import dev.fizcode.manga.api.MangaRoute
+import dev.fizcode.seasonal.api.SeasonalRoute
+
+internal sealed class DashboardDestinationItems(
+    val route: NavKey,
+    val title: String,
+    val icon: ImageVector,
+    val selectedIcon: ImageVector
+) {
+    data object Anime: DashboardDestinationItems(
+        route = AnimeRoute,
+        title = Constant.TITLE_ANIME,
+        icon = CustomIcon.OUTL_MOVIE,
+        selectedIcon = CustomIcon.FILL_MOVIE
+    )
+
+    data object Seasonal: DashboardDestinationItems(
+        route = SeasonalRoute,
+        title = Constant.TITLE_SEASONAL,
+        icon = CustomIcon.OUTL_WB_SUNNY,
+        selectedIcon = CustomIcon.ROUND_WB_SUNNY
+    )
+
+    data object Manga: DashboardDestinationItems(
+        route = MangaRoute,
+        title = Constant.TITLE_MANGA,
+        icon = CustomIcon.OUTL_BOOK,
+        selectedIcon = CustomIcon.ROUND_BOOK
+    )
+
+    data object Bookmark: DashboardDestinationItems(
+        route = BookmarkRoute,
+        title = Constant.TITLE_BOOKMARK,
+        icon = CustomIcon.ROUND_LIST_ALT,
+        selectedIcon = CustomIcon.FILL_LIST_ALT
+    )
+}
