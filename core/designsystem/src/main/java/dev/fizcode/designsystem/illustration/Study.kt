@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val study: ImageVector
+internal val study: ImageVector
     get() {
         if (_NerdAmico1 != null) {
             return _NerdAmico1!!

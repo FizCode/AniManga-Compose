@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val search: ImageVector
+internal val search: ImageVector
     get() {
         if (_CuriositySearchPana1 != null) {
             return _CuriositySearchPana1!!

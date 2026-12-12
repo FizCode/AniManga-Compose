@@ -5,7 +5,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 @Immutable
-data class AnimeDetailsInfoUiModel(
+internal data class AnimeDetailsInfoUiModel(
     val animeDetails: AnimeDetails,
     val animeInfo: AnimeInfo,
     val animeThemes: AnimeThemes,
@@ -14,7 +14,7 @@ data class AnimeDetailsInfoUiModel(
 )
 
 @Immutable
-data class AnimeDetails(
+internal data class AnimeDetails(
     val synonym: String = "",
     val japanese: String = "",
     val english: String = "",
@@ -23,7 +23,7 @@ data class AnimeDetails(
 )
 
 @Immutable
-data class AnimeInfo(
+internal data class AnimeInfo(
     val type: String = "",
     val episodes: String = "",
     val status: String = "",
@@ -46,13 +46,13 @@ data class AnimeInfo(
 )
 
 @Immutable
-data class AnimeDataWithLink(
+internal data class AnimeDataWithLink(
     val name: String = "",
     val link: String = ""
 )
 
 @Immutable
-data class AnimeThemes(
+internal data class AnimeThemes(
     val openingTheme: ImmutableList<String> = persistentListOf(),
     val endingTheme: ImmutableList<String> = persistentListOf()
 )

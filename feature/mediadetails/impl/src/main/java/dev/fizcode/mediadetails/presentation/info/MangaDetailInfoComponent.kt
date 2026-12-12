@@ -31,7 +31,7 @@ import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
 
 @Composable
-fun MangaDetailInfoComponent(
+internal fun MangaDetailInfoComponent(
     infoUiModel: MangaDetailsInfoUiModel,
     characters: UiState<ImmutableList<MangaCharacterUiModel>>,
     onRetryCharacters: () -> Unit,

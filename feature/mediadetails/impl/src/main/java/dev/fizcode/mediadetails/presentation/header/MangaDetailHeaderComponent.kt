@@ -21,7 +21,7 @@ import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
 import dev.fizcode.designsystem.theme.LocalTitleStyle
 
 @Composable
-fun MangaDetailHeaderComponent(
+internal fun MangaDetailHeaderComponent(
     modifier: Modifier = Modifier,
     isBookmarked: Boolean,
     header: MangaDetailsHeaderUiModel,

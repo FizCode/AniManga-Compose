@@ -70,7 +70,7 @@ internal val NsfwFilter.description: String
     }
 
 /** A reminder of the minimum age, shown when the user is about to pick the level. */
-internal val NsfwFilter.ageWarning: String?
+private val NsfwFilter.ageWarning: String?
     get() = when (this) {
         NsfwFilter.SAFE -> null
         NsfwFilter.GREY -> "Warning: only continue if you are 17 years old or older."

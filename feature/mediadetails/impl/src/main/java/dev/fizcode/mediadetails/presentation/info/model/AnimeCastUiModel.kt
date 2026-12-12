@@ -3,7 +3,7 @@ package dev.fizcode.mediadetails.presentation.info.model
 import androidx.compose.runtime.Immutable
 
 @Immutable
-data class AnimeCastUiModel(
+internal data class AnimeCastUiModel(
     val characterId: Int = 0,
     val character: String = "",
     val characterImage: String = "",

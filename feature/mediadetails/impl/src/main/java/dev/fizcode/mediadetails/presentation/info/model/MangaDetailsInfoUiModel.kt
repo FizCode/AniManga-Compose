@@ -5,7 +5,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 @Immutable
-data class MangaDetailsInfoUiModel(
+internal data class MangaDetailsInfoUiModel(
     val mangaDetails: AnimeDetails,
     val mangaInfo: MangaInfo,
     /** False when AniList was unreachable, so favorites and themes are missing. */
@@ -13,7 +13,7 @@ data class MangaDetailsInfoUiModel(
 )
 
 @Immutable
-data class MangaInfo(
+internal data class MangaInfo(
     val type: String = "",
     val volumes: String = "",
     val chapters: String = "",

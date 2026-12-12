@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val thankYou: ImageVector
+internal val thankYou: ImageVector
     get() {
         if (_SuperThankYouAmico1 != null) {
             return _SuperThankYouAmico1!!

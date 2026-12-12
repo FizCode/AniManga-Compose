@@ -78,7 +78,7 @@ private val IllustrationAccent = SolidColor(Color(0xFF0061A4))
  * Defaults to the theme's primary color.
  */
 @Composable
-fun AnimangaGatewayTimeoutIllustration(
+internal fun AnimangaGatewayTimeoutIllustration(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     accentColor: Color = MaterialTheme.colorScheme.primary

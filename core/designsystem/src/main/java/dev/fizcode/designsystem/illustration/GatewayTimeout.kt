@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-val gatewayTimeout: ImageVector
+internal val gatewayTimeout: ImageVector
     get() {
         if (_504ErrorGatewayTimeoutAmico != null) {
             return _504ErrorGatewayTimeoutAmico!!

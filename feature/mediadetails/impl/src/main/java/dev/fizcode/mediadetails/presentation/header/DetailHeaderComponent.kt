@@ -21,7 +21,7 @@ import dev.fizcode.mediadetails.presentation.model.ImageGallery
 import dev.fizcode.designsystem.theme.LocalTitleStyle
 
 @Composable
-fun DetailHeaderComponent(
+internal fun DetailHeaderComponent(
     modifier: Modifier = Modifier,
     isBookmarked: Boolean,
     header: AnimeDetailsHeaderUiModel,

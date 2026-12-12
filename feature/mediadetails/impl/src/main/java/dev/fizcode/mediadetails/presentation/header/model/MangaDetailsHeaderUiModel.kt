@@ -5,7 +5,7 @@ import kotlinx.collections.immutable.ImmutableList
 import dev.fizcode.common.settings.MediaTitles
 
 @Immutable
-data class MangaDetailsHeaderUiModel(
+internal data class MangaDetailsHeaderUiModel(
     val pictures: ImmutableList<String>,
     val largePicture: ImmutableList<String>,
     val posterPath: String,

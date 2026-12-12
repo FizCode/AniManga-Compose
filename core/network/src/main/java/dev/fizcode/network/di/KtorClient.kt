@@ -12,7 +12,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 
-fun provideMalKtorHttpClientModule(okHttpClient: OkHttpClient): HttpClient =
+internal fun provideMalKtorHttpClientModule(okHttpClient: OkHttpClient): HttpClient =
     HttpClient(OkHttp) {
         engine {
             preconfigured = okHttpClient
@@ -37,7 +37,7 @@ fun provideMalKtorHttpClientModule(okHttpClient: OkHttpClient): HttpClient =
         }
     }
 
-fun provideAniListKtorHttpClient(okHttpClient: OkHttpClient): HttpClient =
+internal fun provideAniListKtorHttpClient(okHttpClient: OkHttpClient): HttpClient =
     HttpClient(OkHttp) {
         engine {
             preconfigured = okHttpClient
