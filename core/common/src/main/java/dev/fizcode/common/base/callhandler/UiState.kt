@@ -22,27 +22,3 @@ sealed class UiState<out T> {
         val cause: Exception? = null
     ) : UiState<Nothing>()
 }
-
-fun <T> UiState<T>.onLoading(
-    execute: () -> Unit
-): UiState<T> = apply {
-    if (this is UiState.Loading) {
-        execute()
-    }
-}
-
-fun <T> UiState<T>.onSuccess(
-    execute: (data: T) -> Unit
-): UiState<T> = apply {
-    if (this is UiState.Success) {
-        execute(data)
-    }
-}
-
-fun <T> UiState<T>.onError(
-    execute: (error: UiState.Error) -> Unit
-): UiState<T> = apply {
-    if (this is UiState.Error) {
-        execute(this)
-    }
-}

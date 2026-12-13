@@ -84,7 +84,6 @@ class AnimeViewModelTest {
                 repository,
                 object : SeasonHelper {
                     override fun getCurrentSeason() = Season.FALL
-                    override fun getCurrentYearForSeason() = 2025
                     override fun getCurrentYear() = 2025
                 }
             ),

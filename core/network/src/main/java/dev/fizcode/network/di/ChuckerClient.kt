@@ -5,7 +5,7 @@ import com.chuckerteam.chucker.api.ChuckerCollector
 import com.chuckerteam.chucker.api.ChuckerInterceptor
 import okhttp3.OkHttpClient
 
-fun provideCuckerInterceptorModule(context: Context): ChuckerInterceptor =
+internal fun provideCuckerInterceptorModule(context: Context): ChuckerInterceptor =
     ChuckerInterceptor
         .Builder(context)
         .collector(ChuckerCollector(context))
@@ -14,7 +14,7 @@ fun provideCuckerInterceptorModule(context: Context): ChuckerInterceptor =
         .alwaysReadResponseBody(true)
         .build()
 
-fun provideChuckerOkHttpClient(chuckerInterceptor: ChuckerInterceptor): OkHttpClient =
+internal fun provideChuckerOkHttpClient(chuckerInterceptor: ChuckerInterceptor): OkHttpClient =
     OkHttpClient
         .Builder()
         .addInterceptor(chuckerInterceptor)

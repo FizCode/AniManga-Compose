@@ -17,7 +17,7 @@ import dev.fizcode.designsystem.component.chip.GenreChip
  * @param modifier modifier applied to the row.
  */
 @Composable
-fun GenreChip(
+internal fun GenreChip(
     genre: List<String>,
     modifier: Modifier = Modifier
 ) {

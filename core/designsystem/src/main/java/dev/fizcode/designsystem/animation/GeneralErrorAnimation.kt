@@ -50,7 +50,7 @@ private val IllustrationWhite = SolidColor(Color.White)
  * @param onAccentColor color of the "Sorry!" text on the bubble. Defaults to the theme's on-primary color.
  */
 @Composable
-fun AnimangaGeneralErrorIllustration(
+internal fun AnimangaGeneralErrorIllustration(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     accentColor: Color = MaterialTheme.colorScheme.primary,

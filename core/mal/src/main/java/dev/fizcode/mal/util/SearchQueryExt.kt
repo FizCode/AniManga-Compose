@@ -10,5 +10,5 @@ private const val SEARCH_QUERY_PADDING = '_'
  * Makes [query] long enough for a MyAnimeList search by padding it, so titles of one or two
  * characters, such as "K", can be searched.
  */
-fun malSearchQuery(query: String): String =
+internal fun malSearchQuery(query: String): String =
     query.padEnd(MIN_SEARCH_QUERY_LENGTH, SEARCH_QUERY_PADDING)

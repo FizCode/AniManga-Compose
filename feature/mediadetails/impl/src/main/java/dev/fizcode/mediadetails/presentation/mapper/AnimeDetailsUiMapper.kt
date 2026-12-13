@@ -155,7 +155,7 @@ internal class AnimeDetailsUiMapper {
             { it.role.lowercase() != Constant.SORT_MAIN },
             { it.character.id }
         )
-    ).take(10).map { it.toCastUiModel() }.toImmutableList()
+    ).take(5).map { it.toCastUiModel() }.toImmutableList()
 
     /** A page of the full cast list, in the order AniList sends it. */
     internal fun mapToAnimeCastPage(
@@ -165,7 +165,7 @@ internal class AnimeDetailsUiMapper {
     internal fun mapToStaffUiModel(
         staffData: List<StaffDomainModel>
     ): ImmutableList<AnimeStaffUiModel> =
-        staffData.map { it.toStaffUiModel() }.take(10).toImmutableList()
+        staffData.map { it.toStaffUiModel() }.take(5).toImmutableList()
 
     /** A page of the full staff list, in the order AniList sends it. */
     internal fun mapToStaffPage(

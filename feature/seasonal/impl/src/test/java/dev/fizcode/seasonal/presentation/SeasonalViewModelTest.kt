@@ -46,7 +46,6 @@ class SeasonalViewModelTest {
 
     private class FakeSeasonHelper(private val season: Season) : SeasonHelper {
         override fun getCurrentSeason() = season
-        override fun getCurrentYearForSeason() = 2026
         override fun getCurrentYear() = 2026
     }
 
@@ -83,7 +82,7 @@ class SeasonalViewModelTest {
         val vm = viewModel(repository, currentSeason = Season.SPRING)
 
         vm.awaitResult { it is UiState.Success }
-        vm.onIntent(SeasonalIntent.SelectSeason(Season.WINTER))
+        vm.onIntent(SeasonalIntent.SelectSeason(Season.WINTER, 2026))
         vm.awaitResult { repository.requests.size == 2 && it is UiState.Success }
 
         assertEquals(listOf(2026 to "spring", 2026 to "winter"), repository.requests)

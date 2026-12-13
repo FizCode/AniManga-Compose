@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val generalError: ImageVector
+internal val generalError: ImageVector
     get() {
         if (_FeelingSorryAmico1 != null) {
             return _FeelingSorryAmico1!!

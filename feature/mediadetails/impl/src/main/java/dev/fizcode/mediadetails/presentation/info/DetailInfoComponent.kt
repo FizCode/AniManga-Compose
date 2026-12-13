@@ -33,7 +33,7 @@ import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
 
 @Composable
-fun DetailInfoComponent(
+internal fun DetailInfoComponent(
     infoUiModel: AnimeDetailsInfoUiModel,
     cast: UiState<ImmutableList<AnimeCastUiModel>>,
     staff: UiState<ImmutableList<AnimeStaffUiModel>>,
