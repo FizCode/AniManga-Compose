@@ -46,7 +46,6 @@ class SeasonalViewModelTest {
 
     private class FakeSeasonHelper(private val season: Season) : SeasonHelper {
         override fun getCurrentSeason() = season
-        override fun getCurrentYearForSeason() = 2026
         override fun getCurrentYear() = 2026
     }
 

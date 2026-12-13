@@ -55,7 +55,6 @@ class AnimeUseCaseTest {
 
     private class FakeSeasonHelper : SeasonHelper {
         override fun getCurrentSeason() = Season.FALL
-        override fun getCurrentYearForSeason() = 2025
         override fun getCurrentYear() = 2025
     }
 
