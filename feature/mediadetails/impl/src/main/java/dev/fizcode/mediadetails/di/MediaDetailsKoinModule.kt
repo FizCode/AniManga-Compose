@@ -24,6 +24,7 @@ import org.koin.dsl.module
 import dev.fizcode.mediadetails.presentation.people.MangaCharactersViewModel
 import dev.fizcode.mediadetails.presentation.people.MediaCastViewModel
 import dev.fizcode.mediadetails.presentation.people.MediaStaffViewModel
+import org.koin.core.module.dsl.factoryOf
 
 fun mediaDetailsKoinModule() = module {
     includes(
@@ -68,21 +69,21 @@ private fun mediaDetailsPeopleViewModelModule() = module {
 }
 
 private fun mediaDetailsUiMapperModule() = module {
-    singleOf(::AnimeDetailsUiMapper)
-    singleOf(::AnimeBookmarkUiMapper)
-    singleOf(::MangaDetailsUiMapper)
+    factoryOf(::AnimeDetailsUiMapper)
+    factoryOf(::AnimeBookmarkUiMapper)
+    factoryOf(::MangaDetailsUiMapper)
 }
 
 private fun mediaDetailsUseCaseModule() = module {
-    singleOf(::FetchAnimeDetailsUseCase)
-    singleOf(::FetchMangaDetailsUseCase)
+    factoryOf(::FetchAnimeDetailsUseCase)
+    factoryOf(::FetchMangaDetailsUseCase)
 }
 
 private fun mediaDetailsDomainMapperModule() = module {
-    singleOf(::AnimeDetailsDomainMapper)
-    singleOf(::BookmarkDomainMapper)
-    singleOf(::AniListDomainMapper)
-    singleOf(::MangaDetailsDomainMapper)
+    factoryOf(::AnimeDetailsDomainMapper)
+    factoryOf(::BookmarkDomainMapper)
+    factoryOf(::AniListDomainMapper)
+    factoryOf(::MangaDetailsDomainMapper)
 }
 
 private fun mediaDetailsRepositoryModule() = module {
