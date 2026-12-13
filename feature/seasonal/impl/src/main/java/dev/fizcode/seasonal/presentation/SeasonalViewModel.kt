@@ -47,7 +47,7 @@ internal class SeasonalViewModel(
 
     override fun onIntent(intent: SeasonalIntent) {
         when (intent) {
-            is SeasonalIntent.SelectSeason -> setState { copy(season = intent.season) }
+            is SeasonalIntent.SelectSeason -> setState { copy(season = intent.season, year = intent.year) }
             is SeasonalIntent.SelectYear -> setState { copy(year = intent.year) }
             is SeasonalIntent.QueryChanged -> setState { copy(query = intent.query.trim()) }
             SeasonalIntent.Retry -> retries.tryEmit(Unit)
