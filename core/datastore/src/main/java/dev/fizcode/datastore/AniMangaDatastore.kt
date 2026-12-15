@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.map
 class AniMangaDatastore(private val context: Context) {
 
     companion object {
-        val Context.aniMangaDatastore: DataStore<Preferences> by preferencesDataStore(
+        val Context.preferences: DataStore<Preferences> by preferencesDataStore(
             name = Constant.ANIMANGA_DATASTORE,
             produceMigrations = Companion::sharedPreferencesMigration
         )
@@ -25,11 +25,11 @@ class AniMangaDatastore(private val context: Context) {
             listOf(SharedPreferencesMigration(context, Constant.ANIMANGA_DATASTORE))
     }
 
-    suspend fun setOnboarding(value: Boolean) = context.aniMangaDatastore.edit { preferences ->
+    suspend fun setOnboarding(value: Boolean) = context.preferences.edit { preferences ->
         preferences[Constant.ONBOARDING] = value
     }
 
-    fun getOnboarding(): Flow<Boolean> = context.aniMangaDatastore.data.map { preferences ->
+    fun getOnboarding(): Flow<Boolean> = context.preferences.data.map { preferences ->
         preferences[Constant.ONBOARDING] ?: false
     }
 
@@ -49,11 +49,11 @@ class AniMangaDatastore(private val context: Context) {
     private inline fun <reified T : Enum<T>> enumFlow(
         key: Preferences.Key<String>,
         default: T
-    ): Flow<T> = context.aniMangaDatastore.data.map { preferences ->
+    ): Flow<T> = context.preferences.data.map { preferences ->
         enumValues<T>().firstOrNull { it.name == preferences[key] } ?: default
     }
 
     private suspend fun <T : Enum<T>> setEnum(key: Preferences.Key<String>, value: T) {
-        context.aniMangaDatastore.edit { preferences -> preferences[key] = value.name }
+        context.preferences.edit { preferences -> preferences[key] = value.name }
     }
 }

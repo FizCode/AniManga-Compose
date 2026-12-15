@@ -1,5 +1,8 @@
 package dev.fizcode.mediadetails.util
 
+private const val SECONDS_PER_MINUTE = 60
+private const val SECONDS_PER_HOUR = 3600
+
 /**
  * Converts an integer (in seconds) into a properly pluralized formatted time string.
  *
@@ -16,9 +19,9 @@ package dev.fizcode.mediadetails.util
  * @return A human-readable formatted string.
  */
 internal fun Int.toFormattedTime(): String {
-    val hours = this / 3600
-    val minutes = (this % 3600) / 60
-    val seconds = this % 60
+    val hours = this / SECONDS_PER_HOUR
+    val minutes = (this % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
+    val seconds = this % SECONDS_PER_MINUTE
 
     return listOfNotNull(
         formatUnit(hours, Constant.HOUR, Constant.HOURS).takeIf { hours > 0 },

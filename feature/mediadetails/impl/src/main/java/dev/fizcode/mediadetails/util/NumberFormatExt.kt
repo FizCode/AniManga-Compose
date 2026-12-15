@@ -1,5 +1,9 @@
 package dev.fizcode.mediadetails.util
 
+private const val THOUSAND = 1_000
+private const val COMPACT_THOUSANDS_FROM = 10_000
+private const val MILLION = 1_000_000
+
 /**
  * Converts an [Int] to a string with comma separators for thousands.
  *
@@ -54,14 +58,14 @@ internal fun Int.toCommaSeparators(zeroIsNa: Boolean = false): String = if (zero
  * @return A formatted compact string representation with "M", "K", or comma separators.
  */
 internal fun Int.toCompactNumber(zeroIsNa: Boolean = false): String = when {
-    this >= 1_000_000 -> {
-        val inMillions = this / 1_000_000.0
+    this >= MILLION -> {
+        val inMillions = this / MILLION.toDouble()
         val formatted = "%,.1f".format(inMillions)
         if (formatted.endsWith(".0")) "${formatted.dropLast(2)}M" else "${formatted}M"
     }
 
-    this >= 10_000 -> {
-        val inThousands = this / 1_000
+    this >= COMPACT_THOUSANDS_FROM -> {
+        val inThousands = this / THOUSAND
         "${inThousands}K"
     }
 

@@ -37,7 +37,10 @@ private const val BUBBLE_START_SCALE = 0.2f
 private const val BUBBLE_DELAY_MILLIS = 250L
 private const val BUBBLE_FADE_MILLIS = 120
 
-/** The blue of the illustration's message bubble, rug and accents, which [AnimangaGeneralErrorIllustration] replaces. */
+/**
+ * The blue of the illustration's message bubble, rug and accents, which
+ * [AnimangaGeneralErrorIllustration] replaces.
+ */
 private val IllustrationAccent = SolidColor(Color(0xFF0061A4))
 private val IllustrationWhite = SolidColor(Color.White)
 

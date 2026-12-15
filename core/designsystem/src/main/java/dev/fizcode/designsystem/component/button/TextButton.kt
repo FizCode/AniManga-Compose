@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 /**
  * Plain Material text button showing a single [text] label.
  *
- * @param modifier modifier for the button (currently not applied to the underlying button).
+ * @param modifier modifier for the button.
  * @param text label displayed inside the button.
  * @param onClickButton invoked when the button is clicked.
  */
@@ -20,6 +20,7 @@ fun SimpleTextButton(
     onClickButton: () -> Unit
 ) {
     TextButton(
+        modifier = modifier,
         onClick = onClickButton
     ) {
         Text(

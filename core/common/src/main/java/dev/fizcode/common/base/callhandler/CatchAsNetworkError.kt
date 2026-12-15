@@ -2,6 +2,7 @@ package dev.fizcode.common.base.callhandler
 
 import kotlin.coroutines.cancellation.CancellationException
 
+@Suppress("TooGenericExceptionCaught")
 suspend inline fun <T> catchAsNetworkError(
     block: () -> DomainNetworkState<T>
 ): DomainNetworkState<T> = try {

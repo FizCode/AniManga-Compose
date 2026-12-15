@@ -20,7 +20,8 @@ import androidx.compose.ui.unit.dp
 import dev.fizcode.designsystem.util.Constant
 
 /**
- * Empty-state placeholder: a centered illustration (both axes, it fills the available space) with an optional description below it.
+ * Empty-state placeholder: a centered illustration (both axes, it fills the available space) with
+ * an optional description below it.
  *
  * @param modifier modifier applied to the root column.
  * @param desc message shown under the illustration, nothing is rendered when empty.

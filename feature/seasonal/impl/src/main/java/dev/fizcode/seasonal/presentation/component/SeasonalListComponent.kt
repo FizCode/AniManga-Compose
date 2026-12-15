@@ -108,4 +108,6 @@ private fun SeasonalListComponentEmptyFilterPreview() =
 
 @Preview(showBackground = true)
 @Composable
-private fun SeasonalListComponentErrorPreview() = SeasonalListPreviewContent(UiState.Error(message = "Something went wrong. Please try again."))
+private fun SeasonalListComponentErrorPreview() = SeasonalListPreviewContent(
+    UiState.Error(message = "Something went wrong. Please try again.")
+)

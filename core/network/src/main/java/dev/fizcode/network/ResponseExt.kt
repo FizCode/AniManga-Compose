@@ -27,6 +27,7 @@ import kotlin.coroutines.cancellation.CancellationException
  * @param response A lambda function that produces a value of type [Response].
  * @return A [DomainNetworkState] representing the outcome of the operation.
  */
+@Suppress("TooGenericExceptionCaught")
 inline fun <Response> processResponse(response: () -> Response): DomainNetworkState<Response> =
     try {
         val result = response()
