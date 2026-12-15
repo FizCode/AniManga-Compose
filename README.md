@@ -131,17 +131,26 @@ The Google Play build is the `prodRelease` bundle:
 |---|---|
 | `test` | runs the unit tests |
 | `devRelease` | builds the `dev` release APK |
+| `detekt` | runs Detekt on every module |
+| `lint` | runs Android Lint on the `dev` release |
+| `prodBundle` | builds the `prodRelease` bundle without requiring signing, to check that it builds |
 | `bundle` | checks that signing is set up and builds the signed `prodRelease` bundle |
 | `internal` | builds the bundle and uploads it to the internal testing track |
 | `deploy` | promotes the internal testing build to production |
+| `github_release` | creates the GitHub release and the `vX.Y.Z` tag for `versionName`, unless it already exists |
 
 Uploading needs a Google Play service account key. Give its path in `PLAY_STORE_JSON_KEY_FILE`, see
 the [fastlane supply setup](https://docs.fastlane.tools/actions/supply/#setup).
 
 ### Continuous integration
 
-`.github/workflows/fastlane_ci.yml` builds the `dev` release on pushes and pull requests to
-`release/*/master`. It needs the `X_MAL_CLIENT_ID` repository secret.
+`.github/workflows/fastlane_ci.yml` runs Detekt, the unit tests and Android Lint, then builds the
+`dev` release and the `prod` bundle, on pushes and pull requests to `develop` and `master`. It needs
+the `X_MAL_CLIENT_ID` repository secret.
+
+After a merge into `master` passes, the `githubRelease` job runs the `github_release` lane, so the
+release and its tag are created on their own. Bump `versionName` before the release pull request,
+otherwise the existing release is kept and nothing new is created.
 
 ## Data and attribution
 
@@ -153,7 +162,13 @@ the [fastlane supply setup](https://docs.fastlane.tools/actions/supply/#setup).
 
 ## Contributing
 
-- Branches are named `feature/FEAT-<number>`.
+- `master` is the version live on Google Play. `develop` holds the next version.
+- Features are built on `feature/FEAT-<number>`, branched from `develop`, and merged back into
+  `develop` through a pull request.
+- A release is a pull request from `develop` into `master`, merged with a merge commit and tagged
+  `vX.Y.Z`. `master` is then merged back into `develop`.
+- An urgent fix for the live version goes on `hotfix/<name>`, branched from `master`. It is
+  released from `master` and then merged into `develop`.
 - Commit messages start with the type and the ticket, for example
   `[FEAT][FEAT-12] Add full cast and staff screens`. The types in use are `FEAT`, `FIX`, `REFACTOR`
   and `CHORE`.
