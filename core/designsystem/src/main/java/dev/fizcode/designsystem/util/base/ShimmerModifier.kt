@@ -1,5 +1,6 @@
 package dev.fizcode.designsystem.util.base
 
+import android.annotation.SuppressLint
 import android.provider.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -79,6 +80,8 @@ private class ShimmerNode(
     private var windowWidth = 0f
     private var job: Job? = null
 
+    // Only reads the animator duration scale once per shimmer, so a later change of it is not needed.
+    @SuppressLint("SuspiciousCompositionLocalModifierRead")
     override fun onAttach() {
         val resolver = currentValueOf(LocalContext).contentResolver
         val animationsEnabled =
