@@ -2,11 +2,17 @@ name: Fastlane CI
 
 on:
   push:
-    branches: [ "release/*/master" ]
+    branches: [ "develop", "master" ]
   pull_request:
-    branches: [ "release/*/master" ]
+    branches: [ "develop", "master" ]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+# A new push to a pull request cancels its run that is still going. Runs on develop and master always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   devRelease:
     runs-on: ubuntu-latest
@@ -24,13 +30,58 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - uses: maierj/fastlane-action@v3.1.0
+      - name: Run Detekt
+        uses: maierj/fastlane-action@v3.1.0
+        env:
+          X_MAL_CLIENT_ID: ${{ secrets.X_MAL_CLIENT_ID }}
+        with:
+          lane: 'detekt'
+      - name: Run the unit tests
+        uses: maierj/fastlane-action@v3.1.0
+        env:
+          X_MAL_CLIENT_ID: ${{ secrets.X_MAL_CLIENT_ID }}
+        with:
+          lane: 'test'
+      - name: Run Android Lint
+        uses: maierj/fastlane-action@v3.1.0
+        env:
+          X_MAL_CLIENT_ID: ${{ secrets.X_MAL_CLIENT_ID }}
+        with:
+          lane: 'lint'
+      - name: Build the dev release
+        uses: maierj/fastlane-action@v3.1.0
         env:
           # Read by the build as an environment variable, so it is never written to a file or a log.
           X_MAL_CLIENT_ID: ${{ secrets.X_MAL_CLIENT_ID }}
         with:
           lane: 'devRelease'
+      - name: Build the prod bundle
+        uses: maierj/fastlane-action@v3.1.0
+        env:
+          X_MAL_CLIENT_ID: ${{ secrets.X_MAL_CLIENT_ID }}
+        with:
+          lane: 'prodBundle'
       - uses: actions/upload-artifact@v4
         with:
           name: APK
           path: app/build/outputs/apk/**/**/*.apk
+
+  githubRelease:
+    # Only after a merge into master, once the tests and the build above have passed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: devRelease
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to create the tag and the release with the built-in GITHUB_TOKEN.
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - uses: maierj/fastlane-action@v3.1.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          lane: 'github_release'
