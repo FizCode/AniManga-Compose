@@ -15,18 +15,22 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
  */
 internal object AndroidSdk {
     const val COMPILE = 37
+
+    // Compose 1.13 requires compiling against the 37.1 minor SDK release.
+    const val COMPILE_MINOR = 1
     const val MIN = 24
     const val TARGET = COMPILE
 }
 
-/**
- * Configure base Kotlin with Android options
- */
 internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension
 ) {
     commonExtension.apply {
-        compileSdk = AndroidSdk.COMPILE
+        compileSdk {
+            version = release(AndroidSdk.COMPILE) {
+                minorApiLevel = AndroidSdk.COMPILE_MINOR
+            }
+        }
 
         defaultConfig.minSdk = AndroidSdk.MIN
 
@@ -37,9 +41,6 @@ internal fun Project.configureKotlinAndroid(
     configureKotlin<KotlinAndroidProjectExtension>()
 }
 
-/**
- * Configure base Kotlin options for JVM (non-Android)
- */
 internal fun Project.configureKotlinJvm() {
     extensions.configure<JavaPluginExtension> {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -50,8 +51,7 @@ internal fun Project.configureKotlinJvm() {
 }
 
 private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin() = configure<T> {
-    // Treat all Kotlin warnings as errors (disabled by default)
-    // Override by setting warningsAsErrors=true in your ~/.gradle/gradle.properties
+    // Off by default, turn it on with warningsAsErrors=true in ~/.gradle/gradle.properties.
     val warningsAsErrors = providers.gradleProperty("warningsAsErrors")
         .map { it.toBoolean() }
         .orElse(false)
@@ -66,7 +66,6 @@ private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin() =
         jvmTarget.set(JvmTarget.JVM_11)
         allWarningsAsErrors.set(warningsAsErrors)
         freeCompilerArgs.add(
-            // Enable experimental coroutines APIs, including Flow
             "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
         )
     }

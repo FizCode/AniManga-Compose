@@ -15,10 +15,10 @@ private const val DETAILS_SEGMENT_COUNT = 3
 fun Uri.toMediaDetailsRouteOrNull(): MediaDetailsRoute? {
     val base = DEEPLINK_BASE.toUri()
     val segments = pathSegments
-    if (scheme != base.scheme || host != base.host) return null
-    if (segments.size != DETAILS_SEGMENT_COUNT || segments.first() != DETAILS_PATH) return null
-    val mediaId = segments[2].toIntOrNull() ?: return null
-    return MediaDetailsRoute(mediaType = segments[1], mediaId = mediaId)
+    val isDetailsLink = scheme == base.scheme && host == base.host &&
+        segments.size == DETAILS_SEGMENT_COUNT && segments.first() == DETAILS_PATH
+    val mediaId = segments.getOrNull(2)?.toIntOrNull()
+    return if (isDetailsLink && mediaId != null) MediaDetailsRoute(mediaType = segments[1], mediaId = mediaId) else null
 }
 
 /**

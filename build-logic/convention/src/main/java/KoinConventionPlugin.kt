@@ -12,7 +12,6 @@ class KoinConventionPlugin : Plugin<Project> {
                 val bom = libs.findLibrary("koin-bom").get()
                 "implementation"(platform(bom).get())
                 "implementation"(libs.findLibrary("koin.compose").get())
-//                "implementation"(libs.findLibrary("koin.androidx.viewmodel").get())
                 "implementation"(libs.findLibrary("koin.core").get())
             }
         }

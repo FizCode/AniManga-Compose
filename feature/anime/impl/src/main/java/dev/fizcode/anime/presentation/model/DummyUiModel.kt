@@ -10,7 +10,8 @@ internal val dummySeasonalUiModel = SeasonalUiModel(
     releaseInfo = "Eps. 10 of 12 in 6d 2h",
     rating = "5.00",
     studio = "Toei Animation",
-    synopsis = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam varius mi at neque consequat placerat. Nunc nisl nisi, tempus at consequat sodales, imperdiet sit amet dui.",
+    synopsis = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam varius mi at neque " +
+        "consequat placerat. Nunc nisl nisi, tempus at consequat sodales, imperdiet sit amet dui.",
     genre = persistentListOf("Action", "Adventure", "Comedy")
 )
 

@@ -7,8 +7,8 @@ import dev.fizcode.designsystem.R
 object BrandLogo {
 
     @DrawableRes
-    val MY_ANIME_LIST: Int = R.drawable.img_myanimelist_logo
+    val MY_ANIME_LIST: Int = R.drawable.core_designsystem_img_myanimelist_logo
 
     @DrawableRes
-    val ANILIST: Int = R.drawable.img_anilist_logo
+    val ANILIST: Int = R.drawable.core_designsystem_img_anilist_logo
 }

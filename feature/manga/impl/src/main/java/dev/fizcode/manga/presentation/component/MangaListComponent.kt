@@ -108,4 +108,6 @@ private fun MangaListComponentEmptyFilterPreview() =
 
 @Preview(showBackground = true)
 @Composable
-private fun MangaListComponentErrorPreview() = MangaListPreviewContent(UiState.Error(message = "Something went wrong. Please try again."))
+private fun MangaListComponentErrorPreview() = MangaListPreviewContent(
+    UiState.Error(message = "Something went wrong. Please try again.")
+)

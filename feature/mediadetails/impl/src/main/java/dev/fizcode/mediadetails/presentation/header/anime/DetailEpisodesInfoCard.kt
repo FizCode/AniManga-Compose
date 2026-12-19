@@ -19,10 +19,6 @@ internal fun DetailEpisodesInfoCard(
     releaseInfo: String,
     duration: String,
 ) = Column(
-    /**
-     * This custom modifier is to applying global positioning logic to triggering UI changes based
-     * on scroll.
-     */
     modifier = modifier
         .padding(horizontal = 16.dp)
         .padding(top = 8.dp)

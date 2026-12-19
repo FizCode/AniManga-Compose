@@ -58,10 +58,10 @@ class AnimeDetailsUiMapperTest {
     }
 
     @Test
-    fun `cast is limited to ten entries`() {
+    fun `cast is limited to five entries`() {
         val result = mapper.mapToAnimeCastUiModel(List(15) { cast(it, "Main") })
 
-        assertEquals(10, result.size)
+        assertEquals(5, result.size)
     }
 
     @Test
@@ -85,7 +85,7 @@ class AnimeDetailsUiMapperTest {
     }
 
     @Test
-    fun `staff joins positions and keeps first ten`() {
+    fun `staff joins positions and keeps first five`() {
         val staff = List(12) {
             StaffDomainModel(
                 person = StaffDomainModel.Person(id = it, name = "Staff $it"),
@@ -95,8 +95,8 @@ class AnimeDetailsUiMapperTest {
 
         val result = mapper.mapToStaffUiModel(staff)
 
-        assertEquals(10, result.size)
-        assertEquals((0..9).toList(), result.map { it.staffId })
+        assertEquals(5, result.size)
+        assertEquals((0..4).toList(), result.map { it.staffId })
         assertEquals("Director, Script", result.first().role)
         assertEquals("Staff 0", result.first().name)
     }

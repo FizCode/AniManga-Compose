@@ -25,9 +25,7 @@ import dev.fizcode.designsystem.util.Constant
  * Error state without a background: the animated general error illustration in the theme's error color,
  * an error code and its description, centered in the space the parent gives it.
  *
- * @param modifier modifier applied to the root column.
  * @param errorCode headline of the error, e.g. an HTTP status code.
- * @param errorDesc supporting message explaining the error.
  * @see ErrorCardWithButtonComponent for a variant with a retry action.
  */
 @Composable
@@ -68,10 +66,7 @@ fun ErrorCardComponent(
 /**
  * Same as [ErrorCardComponent] with a full-width "Reload" button below the description.
  *
- * @param modifier modifier applied to the root column.
  * @param errorCode headline of the error, e.g. an HTTP status code.
- * @param errorDesc supporting message explaining the error.
- * @param onErrorButtonClick invoked when the reload button is clicked.
  */
 @Composable
 fun ErrorCardWithButtonComponent(

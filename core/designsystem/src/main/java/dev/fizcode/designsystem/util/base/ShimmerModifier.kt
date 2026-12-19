@@ -1,5 +1,6 @@
 package dev.fizcode.designsystem.util.base
 
+import android.annotation.SuppressLint
 import android.provider.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private const val SHIMMER_PERIOD_MILLIS = 1200L
+private const val NANOS_PER_MILLI = 1_000_000L
 private val ShimmerBandWidth = 220.dp
 
 /**
@@ -79,6 +81,8 @@ private class ShimmerNode(
     private var windowWidth = 0f
     private var job: Job? = null
 
+    // Only reads the animator duration scale once per shimmer, so a later change of it is not needed.
+    @SuppressLint("SuspiciousCompositionLocalModifierRead")
     override fun onAttach() {
         val resolver = currentValueOf(LocalContext).contentResolver
         val animationsEnabled =
@@ -88,7 +92,7 @@ private class ShimmerNode(
             while (isActive) {
                 // the frame time is shared by every node in the window, which keeps them in sync
                 val frameNanos = withFrameNanos { it }
-                val period = SHIMMER_PERIOD_MILLIS * 1_000_000L
+                val period = SHIMMER_PERIOD_MILLIS * NANOS_PER_MILLI
                 progress = (frameNanos % period).toFloat() / period
                 invalidateDraw()
             }

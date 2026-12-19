@@ -124,7 +124,9 @@ private fun MangaScreenPreviewContent(result: UiState<List<MangaUiModel>>) {
     AniMangaTheme {
         MangaScreenContent(
             queryState = rememberTextFieldState(),
-            uiState = MangaUiState(ranked = RankedManga(MangaRankingRequest.of(MangaType.ALL, MangaSort.RANKING), result)),
+            uiState = MangaUiState(
+                ranked = RankedManga(MangaRankingRequest.of(MangaType.ALL, MangaSort.RANKING), result)
+            ),
             onTypeSelect = {},
             onSortSelect = {},
             onRetry = {},

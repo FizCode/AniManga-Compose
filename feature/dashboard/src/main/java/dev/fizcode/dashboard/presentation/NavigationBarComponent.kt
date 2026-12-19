@@ -19,12 +19,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.fizcode.anime.api.AnimeRoute
 import dev.fizcode.bookmark.api.BookmarkRoute
 
-/**
- * Bottom bar of the dashboard.
- *
- * @param selectedRoute the currently selected top-level route.
- * @param onItemClick called with the route of the tapped item.
- */
 @Composable
 fun NavigationBarComponent(
     selectedRoute: NavKey,

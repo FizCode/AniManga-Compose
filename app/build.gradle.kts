@@ -25,7 +25,7 @@ android {
     defaultConfig {
         applicationId = "dev.fizcode.animanga"
         versionCode = 3
-        versionName = "1.0.0" // X.Y.Z; X = Major, Y = minor, Z = Patch level
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -111,4 +111,6 @@ private fun SearchResultComponentEmptyPreview() =
 
 @Preview(showBackground = true)
 @Composable
-private fun SearchResultComponentErrorPreview() = SearchResultPreviewContent(UiState.Error(message = "Something went wrong. Please try again."))
+private fun SearchResultComponentErrorPreview() = SearchResultPreviewContent(
+    UiState.Error(message = "Something went wrong. Please try again.")
+)

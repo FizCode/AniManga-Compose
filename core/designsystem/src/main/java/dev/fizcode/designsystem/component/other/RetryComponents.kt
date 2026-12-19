@@ -21,10 +21,6 @@ import dev.fizcode.designsystem.util.Constant
 /**
  * Full-width animated gateway timeout illustration with a retry button, shown in place of content
  * that failed to load.
- *
- * @param onRetry called when the retry button is clicked.
- * @param modifier modifier applied to the root column.
- * @param retryText label of the retry button.
  */
 @Composable
 fun ErrorWithRetry(
@@ -53,10 +49,7 @@ fun ErrorWithRetry(
 /**
  * Small inline notice for a section whose data is missing, with an optional retry.
  *
- * @param message text explaining what is missing.
- * @param modifier modifier applied to the root column.
  * @param onRetry called when the retry button is clicked, the button is hidden when null.
- * @param retryText label of the retry button.
  */
 @Composable
 fun UnavailableNotice(

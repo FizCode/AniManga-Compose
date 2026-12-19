@@ -48,6 +48,7 @@ private const val GEAR_SQUASH = 0.575f
  * the centre of that face, [thickness] how far the side wall extends below it, and [shadowEnd] how far
  * its shadow reaches below the face, in viewport units.
  */
+@Suppress("LongParameterList")
 private class Gear(
     val group: String,
     val topGroup: String,
@@ -66,7 +67,10 @@ private val GearsByShadowGroup = listOf(LeftGear, RightGear).associateBy { it.sh
 private const val GEAR_SHADOW_COLOR = 0xFFE0E0E0L
 private const val GEAR_LAYER_STEP = 0.5f
 
-/** The blue of the illustration's "504" digits, "!!" marks, plants, trousers and hourglass, which [AnimangaGatewayTimeoutIllustration] replaces. */
+/**
+ * The blue of the illustration's "504" digits, "!!" marks, plants, trousers and hourglass,
+ * which [AnimangaGatewayTimeoutIllustration] replaces.
+ */
 private val IllustrationAccent = SolidColor(Color(0xFF0061A4))
 
 /**
@@ -146,7 +150,11 @@ internal fun AnimangaGatewayTimeoutIllustration(
                 node is VectorGroup && node.name in GearsByShadowGroup -> {
                     val gear = GearsByShadowGroup.getValue(node.name)
                     val face = gearFaces[gear.group]
-                    if (face == null) RenderConfiguredGroup(node, emptyMap(), accentColor) else SpinningGearShadow(gear, face, gearAngle)
+                    if (face == null) {
+                        RenderConfiguredGroup(node, emptyMap(), accentColor)
+                    } else {
+                        SpinningGearShadow(gear, face, gearAngle)
+                    }
                 }
 
                 node is VectorGroup && node.name == PANIC_MARKS_GROUP -> BlinkingMarks(node, panicAlpha, accentColor)

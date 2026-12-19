@@ -14,8 +14,6 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Rounded tertiary-container chip displaying a single genre.
- *
- * @param genre genre name.
  */
 @Composable
 fun GenreChip(
