@@ -14,9 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.fizcode.mediadetails.presentation.info.model.AnimeThemes
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
+import dev.fizcode.mediadetails.presentation.info.model.AnimeThemes
+import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 internal fun SongsTabComponent(
@@ -36,7 +37,7 @@ internal fun SongsTabComponent(
 @Composable
 private fun SongContent(
     title: String,
-    songs: List<String>
+    songs: ImmutableList<String>
 ) = Column(
     modifier = Modifier.padding(top = 8.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp)

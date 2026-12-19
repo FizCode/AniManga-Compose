@@ -1,7 +1,5 @@
 package dev.fizcode.mediadetails.presentation.info.component
 
-import dev.fizcode.designsystem.component.other.UnavailableNotice
-import dev.fizcode.mediadetails.util.Constant as MediaDetailsConstant
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,19 +24,22 @@ import androidx.compose.ui.unit.dp
 import dev.fizcode.common.util.extensions.orDash
 import dev.fizcode.designsystem.component.other.HyperlinkText
 import dev.fizcode.designsystem.component.other.MultipleHyperlinkText
+import dev.fizcode.designsystem.component.other.UnavailableNotice
+import dev.fizcode.designsystem.theme.AniMangaTheme
+import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
 import dev.fizcode.mediadetails.presentation.info.model.AnimeInfo
 import dev.fizcode.mediadetails.presentation.info.model.AnimeRelatedUiModel
 import dev.fizcode.mediadetails.presentation.info.model.MangaInfo
 import dev.fizcode.mediadetails.presentation.info.model.TextTableData
+import dev.fizcode.mediadetails.presentation.info.util.Constant
 import dev.fizcode.mediadetails.presentation.info.util.buildInformationList
 import dev.fizcode.mediadetails.presentation.info.util.buildMangaInformationList
 import dev.fizcode.mediadetails.presentation.info.util.buildMangaStatisticsList
 import dev.fizcode.mediadetails.presentation.info.util.buildStatisticsList
-import dev.fizcode.mediadetails.presentation.info.util.Constant
+import dev.fizcode.mediadetails.util.Constant as MediaDetailsConstant
 import dev.fizcode.mediadetails.util.toStringWithComma
 import kotlinx.collections.immutable.ImmutableList
-import dev.fizcode.designsystem.theme.AniMangaTheme
-import dev.fizcode.mediadetails.presentation.MediaDetailsPreviewData
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun InformationTabComponent(
@@ -80,8 +81,8 @@ internal fun MangaInformationTabComponent(
 
 @Composable
 private fun InformationTabContent(
-    informationList: List<TextTableData>,
-    statisticsList: List<TextTableData>,
+    informationList: ImmutableList<TextTableData>,
+    statisticsList: ImmutableList<TextTableData>,
     relatedEntries: ImmutableList<AnimeRelatedUiModel>,
     unavailableMessage: String?,
     onClickRelated: (Int) -> Unit
@@ -108,7 +109,7 @@ private fun InformationTabContent(
 @Composable
 private fun InfoTable(
     title: String,
-    items: List<TextTableData>
+    items: ImmutableList<TextTableData>
 ) = Column(
     modifier = Modifier.padding(top = 8.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -142,8 +143,8 @@ private fun TextTable(
     modifier: Modifier,
     title: String,
     desc: String = "",
-    listDesc: List<String> = emptyList(),
-    link: List<String> = emptyList()
+    listDesc: ImmutableList<String> = persistentListOf(),
+    link: ImmutableList<String> = persistentListOf()
 ) = Row {
     Text(
         modifier = Modifier.width(100.dp),

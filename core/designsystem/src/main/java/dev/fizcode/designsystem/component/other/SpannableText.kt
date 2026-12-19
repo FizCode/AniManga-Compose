@@ -20,6 +20,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import dev.fizcode.designsystem.util.Constant.Component
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Text that is entirely a clickable link, opened with the platform URI handler.
@@ -81,8 +83,8 @@ fun HyperlinkText(
 fun MultipleHyperlinkText(
     modifier: Modifier = Modifier,
     fullText: String,
-    linkText: List<String>,
-    hyperlinks: List<String>,
+    linkText: ImmutableList<String>,
+    hyperlinks: ImmutableList<String>,
     linkTextColor: Color = MaterialTheme.colorScheme.primary,
     linkTextFontWeight: FontWeight = FontWeight.Medium,
     linkTextDecoration: TextDecoration = TextDecoration.None,
@@ -147,7 +149,7 @@ private fun HyperlinkTextPreview() {
 private fun MultipleHyperlinkTextPreview() {
     MultipleHyperlinkText(
         fullText = "By continuing you agree to the Terms and the Privacy Policy.",
-        linkText = listOf("Terms", "Privacy Policy"),
-        hyperlinks = listOf("https://example.com/terms", "https://example.com/privacy")
+        linkText = persistentListOf("Terms", "Privacy Policy"),
+        hyperlinks = persistentListOf("https://example.com/terms", "https://example.com/privacy")
     )
 }

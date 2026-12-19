@@ -1,7 +1,7 @@
 package dev.fizcode.designsystem.component.lazylist
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fizcode.designsystem.component.chip.GenreChip
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Horizontally scrolling row (a plain scrollable [Row], genre lists are short so no lazy list is
@@ -16,7 +18,7 @@ import dev.fizcode.designsystem.component.chip.GenreChip
   */
 @Composable
 internal fun GenreChip(
-    genre: List<String>,
+    genre: ImmutableList<String>,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -31,6 +33,6 @@ internal fun GenreChip(
 @Composable
 private fun ChipPreview() {
     GenreChip(
-        genre = listOf("Action", "Adventure", "Comedy")
+        genre = persistentListOf("Action", "Adventure", "Comedy")
     )
 }

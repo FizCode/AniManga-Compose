@@ -25,4 +25,6 @@ dependencies {
 
     api(libs.coil.compose)
     api(libs.coil.svg)
+
+    api(libs.kotlinx.collections.immutable)
 }
