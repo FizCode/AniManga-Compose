@@ -15,6 +15,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
  */
 internal object AndroidSdk {
     const val COMPILE = 37
+
+    // Compose 1.13 requires compiling against the 37.1 minor SDK release.
+    const val COMPILE_MINOR = 1
     const val MIN = 24
     const val TARGET = COMPILE
 }
@@ -26,7 +29,11 @@ internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension
 ) {
     commonExtension.apply {
-        compileSdk = AndroidSdk.COMPILE
+        compileSdk {
+            version = release(AndroidSdk.COMPILE) {
+                minorApiLevel = AndroidSdk.COMPILE_MINOR
+            }
+        }
 
         defaultConfig.minSdk = AndroidSdk.MIN
 
