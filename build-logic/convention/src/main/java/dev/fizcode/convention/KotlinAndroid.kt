@@ -22,9 +22,6 @@ internal object AndroidSdk {
     const val TARGET = COMPILE
 }
 
-/**
- * Configure base Kotlin with Android options
- */
 internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension
 ) {
@@ -44,9 +41,6 @@ internal fun Project.configureKotlinAndroid(
     configureKotlin<KotlinAndroidProjectExtension>()
 }
 
-/**
- * Configure base Kotlin options for JVM (non-Android)
- */
 internal fun Project.configureKotlinJvm() {
     extensions.configure<JavaPluginExtension> {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -57,8 +51,7 @@ internal fun Project.configureKotlinJvm() {
 }
 
 private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin() = configure<T> {
-    // Treat all Kotlin warnings as errors (disabled by default)
-    // Override by setting warningsAsErrors=true in your ~/.gradle/gradle.properties
+    // Off by default, turn it on with warningsAsErrors=true in ~/.gradle/gradle.properties.
     val warningsAsErrors = providers.gradleProperty("warningsAsErrors")
         .map { it.toBoolean() }
         .orElse(false)
@@ -73,7 +66,6 @@ private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin() =
         jvmTarget.set(JvmTarget.JVM_11)
         allWarningsAsErrors.set(warningsAsErrors)
         freeCompilerArgs.add(
-            // Enable experimental coroutines APIs, including Flow
             "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
         )
     }

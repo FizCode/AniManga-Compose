@@ -6,13 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 
-/**
- * Plain Material text button showing a single [text] label.
- *
- * @param modifier modifier for the button.
- * @param text label displayed inside the button.
- * @param onClickButton invoked when the button is clicked.
- */
 @Composable
 fun SimpleTextButton(
     modifier: Modifier = Modifier,

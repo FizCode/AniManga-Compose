@@ -15,8 +15,6 @@ internal val Project.hasAndroidTestSources: Boolean
  * Otherwise, these projects would be compiled, packaged, installed and ran only to end-up with the following message:
  *
  * > Starting 0 tests on AVD
- *
- * Note: this could be improved by checking other potential sourceSets based on buildTypes and flavors.
  */
 internal fun LibraryAndroidComponentsExtension.disableUnnecessaryAndroidTests(
     project: Project,

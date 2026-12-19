@@ -105,8 +105,6 @@ fun MovieCardSmallShimmer() {
 
 /**
  * Loading skeleton matching the layout of [MovieCardLarge].
- *
- * @param modifier modifier applied to the root row.
  */
 @Composable
 fun MovieCardLargeShimmer(

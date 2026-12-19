@@ -9,11 +9,6 @@ sealed class UiState<out T> {
 
     /**
      * A failed load.
-     *
-     * @param message text describing the failure, if any.
-     * @param type category of the failure, e.g. client, server or network.
-     * @param code HTTP status code, if the failure came from a response.
-     * @param cause the exception behind the failure, if any.
      */
     data class Error(
         val message: String? = null,

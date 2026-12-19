@@ -150,12 +150,6 @@ private fun CardText(
 
 /**
  * Compact vertical poster card (140dp wide): poster with rating chip overlay and a two-line centered title.
- *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param title media title, truncated after two lines.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardSimple(
@@ -194,15 +188,6 @@ fun MovieCardSimple(
 /**
  * Horizontal list-item card: 100dp square poster with rating chip, beside title, subtitle,
  * studio and a row of genre chips.
- *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param title media title, single line.
- * @param subTitle secondary info such as type, episode count and status.
- * @param studio studio name.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardSmall(
@@ -256,14 +241,7 @@ fun MovieCardSmall(
 /**
  * Compact horizontal card: small poster beside title, rating, subtitle and genre chips.
  *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param title media title, truncated after two lines.
  * @param query search text; every case-insensitive match inside [title] is highlighted. Blank disables it.
- * @param rating rating text shown next to a gold star.
- * @param subTitle secondary info such as type, episode count and status.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardMedium(
@@ -334,15 +312,6 @@ fun MovieCardMedium(
  * Large horizontal card (328dp wide): tall poster with rating chip, beside title, subtitle,
  * studio, a two-line synopsis and a row of genre chips.
  *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param title media title, truncated after two lines.
- * @param subTitle secondary info such as type, episode count and status.
- * @param studio studio name.
- * @param synopsis short description, truncated after two lines.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  * @param query search text; every case-insensitive match inside [title] is highlighted. Blank disables it.
  */
 @Composable

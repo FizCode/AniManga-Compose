@@ -13,10 +13,7 @@ import dev.fizcode.designsystem.component.chip.GenreChip
 /**
  * Horizontally scrolling row (a plain scrollable [Row], genre lists are short so no lazy list is
  * needed) of [GenreChip]s spaced 4dp apart.
- *
- * @param genre genre names, one chip per entry.
- * @param modifier modifier applied to the row.
- */
+  */
 @Composable
 internal fun GenreChip(
     genre: List<String>,

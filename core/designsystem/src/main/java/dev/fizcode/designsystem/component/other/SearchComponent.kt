@@ -69,8 +69,6 @@ fun SearchSimpleRowComponent(
  * typed text from it. Styled like [SearchSimpleRowComponent] with a primary outline.
  *
  * @param state holds the text and selection, use `rememberTextFieldState()` to create one.
- * @param placeholder hint shown while the field is empty.
- * @param onSearch invoked when the keyboard search action is pressed.
  */
 @Composable
 fun SearchTextFieldComponent(

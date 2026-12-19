@@ -9,21 +9,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 
-/**
- * Maps a [DomainNetworkState] result to a corresponding [UiState], transforming successful
- * data using the provided [mapper] and preserving structured error information.
- *
- * This is typically used to bridge domain-layer results into UI-friendly states for display.
- *
- * ### Behavior:
- * - [DomainNetworkState.Success] → mapped to [UiState.Success] using [mapper].
- * - [DomainNetworkState.Empty] → mapped to [UiState.Empty].
- * - [DomainNetworkState.ErrorNetwork] → mapped to [UiState.Error], keeping its message, type,
- *   HTTP code and exception.
- *
- * @param mapper Function to transform the domain model [T] into a UI model [R].
- * @return A [UiState] representing loading success, emptiness, or categorized error.
- */
+/** Maps a [DomainNetworkState] to a [UiState], keeping the error's message, type, code and cause. */
 fun <T, R> DomainNetworkState<T>.toUiState(mapper: (T) -> R): UiState<R> = when (this) {
     is DomainNetworkState.Success -> UiState.Success(mapper(data))
     is DomainNetworkState.Empty -> UiState.Empty

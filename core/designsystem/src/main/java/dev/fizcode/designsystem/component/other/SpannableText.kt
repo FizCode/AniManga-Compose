@@ -23,16 +23,6 @@ import dev.fizcode.designsystem.util.Constant.Component
 
 /**
  * Text that is entirely a clickable link, opened with the platform URI handler.
- *
- * @param text visible text.
- * @param url address opened when the text is clicked.
- * @param modifier modifier applied to the text.
- * @param linkTextColor color of the link text.
- * @param linkTextFontWeight font weight of the link text.
- * @param linkTextDecoration decoration of the link text, e.g. underline.
- * @param fontSize font size of the text.
- * @param color base text color.
- * @param style base text style, centered by default.
  */
 @Composable
 fun HyperlinkText(
@@ -84,16 +74,8 @@ fun HyperlinkText(
  * Each entry of [linkText] is located in [fullText], searching forward from the previous match,
  * and linked to the [hyperlinks] entry at the same index.
  *
- * @param modifier modifier applied to the text.
- * @param fullText whole paragraph to display.
  * @param linkText words inside [fullText] to turn into links, in order of appearance.
  * @param hyperlinks addresses matching [linkText] by index.
- * @param linkTextColor color of the link text.
- * @param linkTextFontWeight font weight of the link text.
- * @param linkTextDecoration decoration of the link text, e.g. underline.
- * @param fontSize font size of the text.
- * @param color base text color.
- * @param style base text style, centered by default.
  */
 @Composable
 fun MultipleHyperlinkText(
@@ -115,12 +97,10 @@ fun MultipleHyperlinkText(
                 val start = fullText.indexOf(word, currentIndex)
                 val end = start + word.length
 
-                // Append the non-link part before the current link
                 if (start > currentIndex) {
                     append(fullText.substring(currentIndex, start))
                 }
 
-                // Append the link using LinkAnnotation
                 withLink(LinkAnnotation.Url(hyperlinks[index])) {
                     withStyle(
                         SpanStyle(
@@ -137,7 +117,6 @@ fun MultipleHyperlinkText(
                 currentIndex = end
             }
 
-            // Append the rest of the text after the last link
             if (currentIndex < fullText.length) {
                 append(fullText.substring(currentIndex))
             }
