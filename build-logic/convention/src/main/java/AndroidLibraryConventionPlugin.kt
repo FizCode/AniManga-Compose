@@ -6,6 +6,7 @@ import dev.fizcode.convention.AndroidSdk
 import dev.fizcode.convention.configureKotlinAndroid
 import dev.fizcode.convention.configurePrintApksTask
 import dev.fizcode.convention.disableUnnecessaryAndroidTests
+import dev.fizcode.convention.hasAndroidTestSources
 import dev.fizcode.convention.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -35,7 +36,9 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 disableUnnecessaryAndroidTests(target)
             }
             dependencies {
-                add("androidTestImplementation", kotlin("test"))
+                if (hasAndroidTestSources) {
+                    add("androidTestImplementation", kotlin("test"))
+                }
                 add("testImplementation", kotlin("test"))
 
                 add("implementation", libs.findLibrary("androidx.tracing.ktx").get())
