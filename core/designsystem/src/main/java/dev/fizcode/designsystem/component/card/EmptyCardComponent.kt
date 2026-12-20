@@ -1,7 +1,7 @@
 package dev.fizcode.designsystem.component.card
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,10 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.fizcode.designsystem.animation.AnimangaEmptyIllustration
 import dev.fizcode.designsystem.util.Constant
 
 /**
@@ -37,12 +37,12 @@ fun EmptyCardComponent(
     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     horizontalAlignment = Alignment.CenterHorizontally
 ) {
-    Image(
+    AnimangaEmptyIllustration(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 64.dp),
-        painter = painterResource(id = Constant.IMG_EMPTY_PATH),
-        contentDescription = Constant.IMG_RESERVED_DESC
+            .padding(horizontal = 64.dp)
+            .aspectRatio(1f),
+        contentDescription = Constant.IMG_EMPTY_DESC
     )
     if (desc.isNotEmpty()) Text(
         color = MaterialTheme.colorScheme.onPrimaryContainer,
