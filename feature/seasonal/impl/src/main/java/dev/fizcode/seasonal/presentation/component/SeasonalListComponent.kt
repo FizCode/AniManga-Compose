@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fizcode.common.base.callhandler.UiState
+import dev.fizcode.designsystem.component.card.ComingSoonCardComponent
 import dev.fizcode.designsystem.component.card.EmptyCardComponent
 import dev.fizcode.designsystem.component.card.MovieCardLarge
 import dev.fizcode.designsystem.component.other.ErrorWithRetry
@@ -59,10 +60,11 @@ internal fun SeasonalListComponent(
         }
     }
 
-    is UiState.Empty -> EmptyCardComponent(
-        modifier = modifier,
-        desc = if (isFiltering) Constant.EMPTY_QUERY_RESULT else Constant.EMPTY_RESULT
-    )
+    is UiState.Empty -> if (isFiltering) {
+        EmptyCardComponent(modifier = modifier, desc = Constant.EMPTY_QUERY_RESULT)
+    } else {
+        ComingSoonCardComponent(modifier = modifier, desc = Constant.EMPTY_RESULT)
+    }
 
     is UiState.Error -> ErrorWithRetry(
         onRetry = onRetry,

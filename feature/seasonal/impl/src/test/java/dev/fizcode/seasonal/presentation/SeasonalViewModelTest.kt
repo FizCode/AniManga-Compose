@@ -89,6 +89,18 @@ class SeasonalViewModelTest {
     }
 
     @Test
+    fun `a season without any anime yet is empty`() = runBlocking<Unit> {
+        val repository = FakeSeasonalRepository()
+        val vm = viewModel(repository)
+        vm.awaitResult { it is UiState.Success }
+
+        repository.items = emptyList()
+        vm.onIntent(SeasonalIntent.SelectSeason(Season.FALL, 2027))
+
+        assertEquals(UiState.Empty, vm.awaitResult { it !is UiState.Loading && repository.requests.size == 2 })
+    }
+
+    @Test
     fun `query filters loaded titles and reports empty when nothing matches`() = runBlocking<Unit> {
         val vm = viewModel(FakeSeasonalRepository())
         vm.awaitResult { it is UiState.Success }

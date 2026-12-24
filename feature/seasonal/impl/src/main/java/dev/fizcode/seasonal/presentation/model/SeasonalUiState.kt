@@ -12,7 +12,8 @@ internal data class SeasonalUiState(
     val seasonal: UiState<List<SeasonalUiModel>> = UiState.Loading
 ) {
     val result: UiState<List<SeasonalUiModel>> = when {
-        seasonal is UiState.Success && query.isNotEmpty() -> seasonal.data
+        // A season without any anime yet loads fine, as an empty list.
+        seasonal is UiState.Success -> seasonal.data
             .filter { it.titles.matches(query) }
             .let { if (it.isEmpty()) UiState.Empty else UiState.Success(it) }
         else -> seasonal
