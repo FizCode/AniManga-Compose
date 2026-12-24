@@ -7,6 +7,7 @@ import dev.fizcode.manga.awaitValue
 import dev.fizcode.manga.domain.model.MangaDomainModel
 import dev.fizcode.manga.domain.repository.MangaRepository
 import dev.fizcode.manga.domain.usecase.FetchMangaRankingUseCase
+import dev.fizcode.manga.domain.usecase.SearchMangaUseCase
 import dev.fizcode.manga.presentation.mapper.MangaUiMapper
 import dev.fizcode.manga.presentation.model.MangaIntent
 import dev.fizcode.manga.presentation.model.MangaSort
@@ -30,8 +31,24 @@ class MangaViewModelTest {
         val items = listOf(
             MangaDomainModel.Item(id = 1, title = "Berserk", mediaType = "manga"),
             MangaDomainModel.Item(id = 2, title = "Bleach Novel", mediaType = "light_novel"),
-            MangaDomainModel.Item(id = 3, title = "Bleach Short", mediaType = "one_shot")
+            MangaDomainModel.Item(id = 3, title = "Bleach Short", mediaType = "one_shot"),
+            MangaDomainModel.Item(id = 4, title = "Solo Leveling", mediaType = "manhwa")
         )
+
+        val queries = mutableListOf<String>()
+        val found = listOf(
+            MangaDomainModel.Item(id = 10, title = "Kumo desu ga, Nani ka?", mediaType = "manga"),
+            MangaDomainModel.Item(id = 11, title = "Kumo desu ga, Nani ka?", mediaType = "light_novel"),
+            MangaDomainModel.Item(id = 12, title = "So I'm a Spider", mediaType = "manhua")
+        )
+
+        override suspend fun searchManga(
+            query: String,
+            limit: Int
+        ): DomainNetworkState<MangaDomainModel> {
+            queries += query
+            return DomainNetworkState.Success(MangaDomainModel(found))
+        }
 
         override suspend fun fetchMangaRanking(
             rankingType: String,
@@ -48,9 +65,15 @@ class MangaViewModelTest {
 
     private fun viewModel(repository: MangaRepository) = MangaViewModel(
         fetchMangaRankingUseCase = FetchMangaRankingUseCase(repository),
+        searchMangaUseCase = SearchMangaUseCase(repository),
         mangaUiMapper = MangaUiMapper(),
         nsfwFilterProvider = nsfwFilterProvider
     )
+
+    private fun MangaViewModel.type(text: String) {
+        onIntent(MangaIntent.QueryChanged(text))
+        mainDispatcherRule.dispatcher.scheduler.advanceUntilIdle()
+    }
 
     private suspend fun MangaViewModel.awaitResult(
         predicate: (UiState<List<MangaUiModel>>) -> Boolean
@@ -68,7 +91,7 @@ class MangaViewModelTest {
     }
 
     @Test
-    fun `ranking sort fetches per tab and a popularity sort fetches one list`() = runBlocking<Unit> {
+    fun `ranking sort fetches per tab and a popularity sort shares one list`() = runBlocking<Unit> {
         val repository = FakeMangaRepository()
         val vm = viewModel(repository)
 
@@ -85,28 +108,86 @@ class MangaViewModelTest {
 
         assertEquals(listOf(1), filtered.ids())
         assertEquals(
-            listOf("all" to 100, "oneshots" to 100, "bypopularity" to 100),
+            listOf("all" to 100, "oneshots" to 100, "bypopularity" to 500),
             repository.requests
         )
     }
 
     @Test
-    fun `other tab asks for the maximum and query narrows the titles`() = runBlocking<Unit> {
+    fun `other tab asks for the maximum`() = runBlocking<Unit> {
         val repository = FakeMangaRepository()
         val vm = viewModel(repository)
         vm.awaitResult { it is UiState.Success }
 
         vm.onIntent(MangaIntent.SelectType(MangaType.OTHER))
-        val other = vm.awaitResult { it is UiState.Success && it.data.map { m -> m.id } == listOf(2) }
+        val other = vm.awaitResult { it is UiState.Success && it.data.map { m -> m.id } == listOf(4) }
         assertEquals("all" to 500, repository.requests.last())
-        assertEquals(listOf(2), other.ids())
+        assertEquals(listOf(4), other.ids())
+    }
+
+    @Test
+    fun `a query searches once and each tab shows its own types`() = runBlocking<Unit> {
+        val repository = FakeMangaRepository()
+        val vm = viewModel(repository)
+        vm.awaitResult { it is UiState.Success }
+
+        vm.onIntent(MangaIntent.QueryChanged("ku"))
+        vm.type(" kumo ")
+        // The last one matches by a title that is not the shown one, it must not be dropped.
+        assertEquals(listOf(10, 11, 12), vm.awaitResult { it is UiState.Success }.ids())
+
+        val idsPerTab = MangaType.entries.associateWith { type ->
+            vm.onIntent(MangaIntent.SelectType(type))
+            when (val result = vm.uiState.value.result) {
+                is UiState.Success -> result.ids()
+                else -> emptyList<Int>().also { assertEquals(UiState.Empty, result) }
+            }
+        }
+
+        assertEquals(
+            mapOf(
+                MangaType.ALL to listOf(10, 11, 12),
+                MangaType.MANGA to listOf(10),
+                MangaType.NOVEL to listOf(11),
+                MangaType.DOUJINSHI to emptyList(),
+                MangaType.ONE_SHOT to emptyList(),
+                MangaType.OTHER to listOf(12)
+            ),
+            idsPerTab
+        )
+        assertEquals(listOf("kumo"), repository.queries)
+    }
+
+    @Test
+    fun `clearing the query shows the ranking again`() = runBlocking<Unit> {
+        val vm = viewModel(FakeMangaRepository())
+        vm.type("kumo")
+        vm.awaitResult { it is UiState.Success && it.data.size == 3 }
+
+        vm.type("")
+
+        assertEquals(
+            listOf(1, 2, 3, 4),
+            vm.awaitResult { it is UiState.Success && it.data.size == 4 }.ids()
+        )
+    }
+
+    @Test
+    fun `novel tab has its own ranking and All keeps the smaller limit`() = runBlocking<Unit> {
+        val repository = FakeMangaRepository()
+        val vm = viewModel(repository)
+        vm.awaitResult { it is UiState.Success }
+
+        vm.onIntent(MangaIntent.SelectType(MangaType.NOVEL))
+        val novels = vm.awaitResult { it is UiState.Success && it.data.size == 1 }
+        assertEquals("novels" to 100, repository.requests.last())
+        assertEquals(listOf(2), novels.ids())
 
         vm.onIntent(MangaIntent.SelectType(MangaType.ALL))
-        vm.awaitResult { it is UiState.Success && it.data.size == 3 }
-        vm.onIntent(MangaIntent.QueryChanged("bleach"))
-        val result = vm.awaitResult { it is UiState.Success && it.data.size == 2 }
-
-        assertEquals(listOf(2, 3), result.ids())
+        vm.awaitResult { it is UiState.Success && it.data.size == 4 }
+        vm.onIntent(MangaIntent.SelectSort(MangaSort.FAVORITES))
+        vm.awaitResult { repository.requests.last().first == "favorite" && it is UiState.Success }
+        assertEquals("favorite" to 100, repository.requests.last())
     }
 
     @Test

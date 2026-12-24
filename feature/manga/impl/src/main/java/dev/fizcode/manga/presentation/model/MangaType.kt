@@ -13,6 +13,7 @@ internal enum class MangaType(
 ) {
     ALL("All", "all"),
     MANGA("Manga", "manga"),
+    NOVEL("Novel", "novels"),
     DOUJINSHI("Doujinshi", "doujin"),
     ONE_SHOT("One-Shot", "oneshots"),
 
@@ -22,13 +23,16 @@ internal enum class MangaType(
     fun matches(mediaType: String): Boolean = when (this) {
         ALL -> true
         MANGA -> mediaType == MEDIA_MANGA
+        NOVEL -> mediaType == MEDIA_NOVEL || mediaType == MEDIA_LIGHT_NOVEL
         DOUJINSHI -> mediaType == MEDIA_DOUJINSHI
         ONE_SHOT -> mediaType == MEDIA_ONE_SHOT
-        OTHER -> mediaType != MEDIA_MANGA && mediaType != MEDIA_DOUJINSHI && mediaType != MEDIA_ONE_SHOT
+        OTHER -> entries.none { it != ALL && it != OTHER && it.matches(mediaType) }
     }
 
     private companion object {
         const val MEDIA_MANGA = "manga"
+        const val MEDIA_NOVEL = "novel"
+        const val MEDIA_LIGHT_NOVEL = "light_novel"
         const val MEDIA_DOUJINSHI = "doujinshi"
         const val MEDIA_ONE_SHOT = "one_shot"
     }

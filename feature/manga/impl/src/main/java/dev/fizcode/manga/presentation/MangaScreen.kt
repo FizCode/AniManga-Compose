@@ -23,12 +23,12 @@ import dev.fizcode.designsystem.component.other.PillTabs
 import dev.fizcode.manga.presentation.component.MangaHeader
 import dev.fizcode.manga.presentation.component.MangaListComponent
 import dev.fizcode.manga.presentation.model.MangaIntent
-import dev.fizcode.manga.presentation.model.MangaRankingRequest
+import dev.fizcode.manga.presentation.model.LoadedManga
+import dev.fizcode.manga.presentation.model.MangaRequest
 import dev.fizcode.manga.presentation.model.MangaSort
 import dev.fizcode.manga.presentation.model.MangaType
 import dev.fizcode.manga.presentation.model.MangaUiModel
 import dev.fizcode.manga.presentation.model.MangaUiState
-import dev.fizcode.manga.presentation.model.RankedManga
 import dev.fizcode.manga.presentation.model.dummyMangaUiModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
@@ -93,7 +93,6 @@ private fun MangaScreenContent(
                 }
             )
         },
-        // The bottom bar is already accounted for by the app's scaffold, only keep the status bar.
         contentWindowInsets = WindowInsets.statusBars
     ) { innerPadding ->
         Column(
@@ -125,7 +124,7 @@ private fun MangaScreenPreviewContent(result: UiState<List<MangaUiModel>>) {
         MangaScreenContent(
             queryState = rememberTextFieldState(),
             uiState = MangaUiState(
-                ranked = RankedManga(MangaRankingRequest.of(MangaType.ALL, MangaSort.RANKING), result)
+                loaded = LoadedManga(MangaRequest.of(MangaType.ALL, MangaSort.RANKING), result)
             ),
             onTypeSelect = {},
             onSortSelect = {},

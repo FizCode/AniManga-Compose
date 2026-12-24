@@ -6,15 +6,15 @@ internal data class MangaUiState(
     val type: MangaType = MangaType.ALL,
     val sort: MangaSort = MangaSort.RANKING,
     val query: String = "",
-    val ranked: RankedManga = RankedManga()
+    val loaded: LoadedManga = LoadedManga()
 ) {
-    val request: MangaRankingRequest = MangaRankingRequest.of(type, sort)
+    val request: MangaRequest = MangaRequest.of(type, sort, query)
 
     val result: UiState<List<MangaUiModel>> = when {
-        ranked.request != request -> UiState.Loading
-        ranked.state is UiState.Success -> ranked.state.data
-            .filter { type.matches(it.mediaType) && it.titles.matches(query) }
+        loaded.request != request -> UiState.Loading
+        loaded.state is UiState.Success -> loaded.state.data
+            .filter { type.matches(it.mediaType) }
             .let { if (it.isEmpty()) UiState.Empty else UiState.Success(it) }
-        else -> ranked.state
+        else -> loaded.state
     }
 }

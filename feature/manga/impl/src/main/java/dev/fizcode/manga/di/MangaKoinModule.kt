@@ -4,6 +4,7 @@ import dev.fizcode.manga.data.mapper.MangaDomainMapper
 import dev.fizcode.manga.data.repository.MangaRepositoryImpl
 import dev.fizcode.manga.domain.repository.MangaRepository
 import dev.fizcode.manga.domain.usecase.FetchMangaRankingUseCase
+import dev.fizcode.manga.domain.usecase.SearchMangaUseCase
 import dev.fizcode.manga.presentation.MangaViewModel
 import dev.fizcode.manga.presentation.mapper.MangaUiMapper
 import org.koin.core.module.dsl.singleOf
@@ -31,6 +32,7 @@ private fun mangaUiMapperModule() = module {
 
 private fun mangaUseCaseModule() = module {
     singleOf(::FetchMangaRankingUseCase)
+    singleOf(::SearchMangaUseCase)
 }
 
 private fun mangaDomainMapperModule() = module {
