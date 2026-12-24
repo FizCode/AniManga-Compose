@@ -7,13 +7,17 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -33,6 +37,7 @@ import dev.fizcode.manga.presentation.model.dummyMangaUiModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -76,6 +81,15 @@ private fun MangaScreenContent(
     onCardClick: (mediaType: String, mediaId: Int) -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val types = MangaType.entries
+    val pagerState = rememberPagerState(initialPage = uiState.type.ordinal) { types.size }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }
+            .distinctUntilChanged()
+            .collect { onTypeSelect(types[it]) }
+    }
 
     Scaffold(
         modifier = Modifier
@@ -97,25 +111,29 @@ private fun MangaScreenContent(
         },
         contentWindowInsets = WindowInsets.statusBars
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
-        ) {
+        Column(modifier = Modifier.padding(innerPadding)) {
             Spacer(Modifier.height(8.dp))
             PillTabs(
-                items = MangaType.entries,
-                selected = uiState.type,
+                modifier = Modifier.padding(horizontal = 16.dp),
+                items = types,
+                selected = types[pagerState.targetPage],
                 label = { it.label },
-                onSelect = onTypeSelect
+                onSelect = { type -> scope.launch { pagerState.animateScrollToPage(type.ordinal) } }
             )
             Spacer(Modifier.height(8.dp))
-            MangaListComponent(
-                result = uiState.result,
-                isFiltering = uiState.query.isNotEmpty(),
-                onRetry = onRetry,
-                onCardClick = onCardClick
-            )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.Top
+            ) { page ->
+                MangaListComponent(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    result = uiState.resultOf(types[page]),
+                    isFiltering = uiState.query.isNotEmpty(),
+                    onRetry = onRetry,
+                    onCardClick = onCardClick
+                )
+            }
         }
     }
 }

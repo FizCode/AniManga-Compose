@@ -159,6 +159,19 @@ class MangaViewModelTest {
     }
 
     @Test
+    fun `a neighbour tab shows its own part of a shared list and loads otherwise`() = runBlocking<Unit> {
+        val vm = viewModel(FakeMangaRepository())
+        vm.awaitResult { it is UiState.Success }
+        assertEquals(UiState.Loading, vm.uiState.value.resultOf(MangaType.MANGA))
+
+        vm.type("kumo")
+        vm.awaitResult { it is UiState.Success && it.data.size == 3 }
+
+        assertEquals(listOf(10), vm.uiState.value.resultOf(MangaType.MANGA).ids())
+        assertEquals(listOf(11), vm.uiState.value.resultOf(MangaType.NOVEL).ids())
+    }
+
+    @Test
     fun `clearing the query shows the ranking again`() = runBlocking<Unit> {
         val vm = viewModel(FakeMangaRepository())
         vm.type("kumo")
