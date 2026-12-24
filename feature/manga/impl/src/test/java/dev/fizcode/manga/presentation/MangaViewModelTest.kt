@@ -19,7 +19,7 @@ import org.junit.Rule
 import org.junit.Test
 import dev.fizcode.common.settings.NsfwFilter
 import dev.fizcode.common.settings.NsfwFilterProvider
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MangaViewModelTest {
 
@@ -59,8 +59,9 @@ class MangaViewModelTest {
         }
     }
 
+    private val filter = MutableStateFlow(NsfwFilter.SAFE)
     private val nsfwFilterProvider = object : NsfwFilterProvider {
-        override val nsfwFilter = flowOf(NsfwFilter.SAFE)
+        override val nsfwFilter = filter
     }
 
     private fun viewModel(repository: MangaRepository) = MangaViewModel(
@@ -201,6 +202,24 @@ class MangaViewModelTest {
         vm.onIntent(MangaIntent.SelectSort(MangaSort.FAVORITES))
         vm.awaitResult { repository.requests.last().first == "favorite" && it is UiState.Success }
         assertEquals("favorite" to 100, repository.requests.last())
+    }
+
+    @Test
+    fun `going back to a tab does not load it again until the filter changes`() = runBlocking<Unit> {
+        val repository = FakeMangaRepository()
+        val vm = viewModel(repository)
+        vm.awaitResult { it is UiState.Success }
+        vm.onIntent(MangaIntent.SelectType(MangaType.MANGA))
+        vm.awaitResult { it is UiState.Success }
+
+        vm.onIntent(MangaIntent.SelectType(MangaType.ALL))
+        assertEquals(listOf(1, 2, 3, 4), vm.uiState.value.result.ids())
+        assertEquals(listOf("all" to 100, "manga" to 100), repository.requests)
+
+        filter.value = NsfwFilter.entries.first { it != NsfwFilter.SAFE }
+        vm.awaitResult { repository.requests.size == 3 && it is UiState.Success }
+        assertEquals("all" to 100, repository.requests.last())
+        assertEquals(UiState.Loading, vm.uiState.value.resultOf(MangaType.MANGA))
     }
 
     @Test

@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -27,7 +28,6 @@ import dev.fizcode.designsystem.component.other.PillTabs
 import dev.fizcode.manga.presentation.component.MangaHeader
 import dev.fizcode.manga.presentation.component.MangaListComponent
 import dev.fizcode.manga.presentation.model.MangaIntent
-import dev.fizcode.manga.presentation.model.LoadedManga
 import dev.fizcode.manga.presentation.model.MangaRequest
 import dev.fizcode.manga.presentation.model.MangaSort
 import dev.fizcode.manga.presentation.model.MangaType
@@ -36,6 +36,7 @@ import dev.fizcode.manga.presentation.model.MangaUiState
 import dev.fizcode.manga.presentation.model.dummyMangaUiModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -126,13 +127,16 @@ private fun MangaScreenContent(
                 modifier = Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.Top
             ) { page ->
-                MangaListComponent(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    result = uiState.resultOf(types[page]),
-                    isFiltering = uiState.query.isNotEmpty(),
-                    onRetry = onRetry,
-                    onCardClick = onCardClick
-                )
+                // Another list, for example after sorting, starts from the top again.
+                key(uiState.requestOf(types[page])) {
+                    MangaListComponent(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        result = uiState.resultOf(types[page]),
+                        isFiltering = uiState.query.isNotEmpty(),
+                        onRetry = onRetry,
+                        onCardClick = onCardClick
+                    )
+                }
             }
         }
     }
@@ -144,7 +148,7 @@ private fun MangaScreenPreviewContent(result: UiState<ImmutableList<MangaUiModel
         MangaScreenContent(
             queryState = rememberTextFieldState(),
             uiState = MangaUiState(
-                loaded = LoadedManga(MangaRequest.of(MangaType.ALL, MangaSort.RANKING), result)
+                loaded = persistentMapOf(MangaRequest.of(MangaType.ALL, MangaSort.RANKING) to result)
             ),
             onTypeSelect = {},
             onSortSelect = {},
