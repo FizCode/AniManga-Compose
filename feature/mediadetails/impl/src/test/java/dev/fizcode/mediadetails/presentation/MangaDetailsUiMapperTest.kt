@@ -119,6 +119,15 @@ class MangaDetailsUiMapperTest {
     }
 
     @Test
+    fun `characters keep the first six`() {
+        val characters = mapper.mapToCharacterUiModel(
+            List(10) { CastDomainModel(character = CastDomainModel.Character(id = it), role = "Main") }
+        )
+
+        assertEquals((0..5).toList(), characters.map { it.characterId })
+    }
+
+    @Test
     fun `a page of the characters keeps every entry in the order it came`() {
         fun cast(id: Int, role: String) = CastDomainModel(
             character = CastDomainModel.Character(id = id, name = "C$id"),

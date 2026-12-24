@@ -104,7 +104,11 @@ internal object MediaDetailsPreviewData {
 
     val animeStaff = persistentListOf(
         AnimeStaffUiModel(staffId = 1, name = "Sample Director", role = "Director"),
-        AnimeStaffUiModel(staffId = 2, name = "Sample Composer", role = "Music")
+        AnimeStaffUiModel(staffId = 2, name = "Sample Composer", role = "Music"),
+        AnimeStaffUiModel(staffId = 3, name = "Sample Writer", role = "Series Composition, Script"),
+        AnimeStaffUiModel(staffId = 4, name = "Sample Designer", role = "Character Design"),
+        AnimeStaffUiModel(staffId = 5, name = "Sample Art Director", role = "Art Director"),
+        AnimeStaffUiModel(staffId = 6, name = "Sample Creator", role = "Original Creator")
     )
 
     val manga = MangaDetailsUiModel(
@@ -158,6 +162,10 @@ internal object MediaDetailsPreviewData {
 
     val mangaCharacters = persistentListOf(
         MangaCharacterUiModel(characterId = 1, name = "Sample Hero", role = "Main"),
-        MangaCharacterUiModel(characterId = 2, name = "Sample Rival", role = "Supporting")
+        MangaCharacterUiModel(characterId = 2, name = "Sample Rival", role = "Supporting"),
+        MangaCharacterUiModel(characterId = 3, name = "Sample Friend", role = "Supporting"),
+        MangaCharacterUiModel(characterId = 4, name = "Sample Mentor", role = "Supporting"),
+        MangaCharacterUiModel(characterId = 5, name = "Sample Villain", role = "Supporting"),
+        MangaCharacterUiModel(characterId = 6, name = "Sample Sidekick", role = "Supporting")
     )
 }

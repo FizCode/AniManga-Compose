@@ -102,11 +102,12 @@ internal class MangaDetailsUiMapper {
         }.toImmutableList()
     )
 
+    /** The main characters first, and only the first few for the details tab. */
     internal fun mapToCharacterUiModel(
         characters: List<CastDomainModel>
     ): ImmutableList<MangaCharacterUiModel> = characters.sortedWith(
         compareBy({ it.role.lowercase() != Constant.SORT_MAIN }, { it.character.id })
-    ).take(MAX_CHARACTERS).map { it.toCharacterUiModel() }.toImmutableList()
+    ).take(Constant.CHARACTER_PREVIEW_LIMIT).map { it.toCharacterUiModel() }.toImmutableList()
 
     /** A page of the full character list, in the order AniList sends it. */
     internal fun mapToCharacterPage(
@@ -150,9 +151,5 @@ internal class MangaDetailsUiMapper {
         "on_hiatus" -> "On Hiatus"
         "discontinued" -> "Discontinued"
         else -> Constant.UNKNOWN
-    }
-
-    private companion object {
-        const val MAX_CHARACTERS = 20
     }
 }
