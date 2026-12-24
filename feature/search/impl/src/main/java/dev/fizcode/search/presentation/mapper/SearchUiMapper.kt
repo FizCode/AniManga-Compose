@@ -5,14 +5,15 @@ import dev.fizcode.common.media.AnimeMediaType
 import dev.fizcode.search.domain.model.SearchAnimeDomainModel
 import dev.fizcode.search.presentation.model.SearchResultUiModel
 import dev.fizcode.search.util.Constant
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import java.util.Locale
 import dev.fizcode.common.settings.MediaTitles
 
 internal class SearchUiMapper {
 
-    fun mapToSearchResultUiModel(domainModel: SearchAnimeDomainModel): List<SearchResultUiModel> =
-        domainModel.data.map { it.toUiData() }
+    fun mapToSearchResultUiModel(domainModel: SearchAnimeDomainModel): ImmutableList<SearchResultUiModel> =
+        domainModel.data.map { it.toUiData() }.toImmutableList()
 
     private fun SearchAnimeDomainModel.Node.toUiData() =
         SearchResultUiModel(

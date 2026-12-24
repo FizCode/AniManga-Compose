@@ -17,6 +17,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -159,7 +160,7 @@ private fun SeasonalScreenContent(
 }
 
 @Composable
-private fun SeasonalScreenPreviewContent(result: UiState<List<SeasonalUiModel>>) {
+private fun SeasonalScreenPreviewContent(result: UiState<ImmutableList<SeasonalUiModel>>) {
     AniMangaTheme {
         SeasonalScreenContent(
             queryState = rememberTextFieldState(),
@@ -180,7 +181,7 @@ private fun SeasonalScreenPreviewContent(result: UiState<List<SeasonalUiModel>>)
 @Preview(showBackground = true)
 @Composable
 private fun SeasonalScreenSuccessPreview() = SeasonalScreenPreviewContent(
-    UiState.Success(listOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
+    UiState.Success(persistentListOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
 )
 
 @Preview(showBackground = true)

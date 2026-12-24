@@ -37,6 +37,8 @@ import dev.fizcode.designsystem.component.other.PillTabsShimmer
 import dev.fizcode.designsystem.component.other.SearchTextFieldComponent
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.util.DashboardTopBarHeight
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
@@ -142,7 +144,7 @@ private val previewBookmark = BookmarkUiModel(
 
 @Composable
 private fun BookmarkScreenPreviewContent(
-    bookmarks: UiState<List<BookmarkUiModel>>,
+    bookmarks: UiState<ImmutableList<BookmarkUiModel>>,
     tab: BookmarkTab = BookmarkTab.ANIME
 ) {
     AniMangaTheme {
@@ -158,7 +160,7 @@ private fun BookmarkScreenPreviewContent(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun BookmarkScreenSuccessPreview() = BookmarkScreenPreviewContent(
-    UiState.Success(List(3) { previewBookmark.copy(mediaId = it) })
+    UiState.Success(List(3) { previewBookmark.copy(mediaId = it) }.toImmutableList())
 )
 
 @Preview(showBackground = true, showSystemUi = true)

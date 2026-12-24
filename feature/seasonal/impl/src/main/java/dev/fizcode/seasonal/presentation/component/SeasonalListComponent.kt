@@ -24,10 +24,12 @@ import dev.fizcode.seasonal.presentation.model.dummySeasonalUiModel
 import dev.fizcode.seasonal.util.Constant
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun SeasonalListComponent(
-    result: UiState<List<SeasonalUiModel>>,
+    result: UiState<ImmutableList<SeasonalUiModel>>,
     isFiltering: Boolean,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     onRetry: () -> Unit,
@@ -76,7 +78,7 @@ internal fun SeasonalListComponent(
 
 @Composable
 private fun SeasonalListPreviewContent(
-    result: UiState<List<SeasonalUiModel>>,
+    result: UiState<ImmutableList<SeasonalUiModel>>,
     isFiltering: Boolean = false
 ) {
     AniMangaTheme {
@@ -92,7 +94,7 @@ private fun SeasonalListPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun SeasonalListComponentPreview() = SeasonalListPreviewContent(
-    UiState.Success(listOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
+    UiState.Success(persistentListOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
 )
 
 @Preview(showBackground = true)

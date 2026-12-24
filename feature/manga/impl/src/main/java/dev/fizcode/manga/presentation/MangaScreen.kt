@@ -30,6 +30,8 @@ import dev.fizcode.manga.presentation.model.MangaType
 import dev.fizcode.manga.presentation.model.MangaUiModel
 import dev.fizcode.manga.presentation.model.MangaUiState
 import dev.fizcode.manga.presentation.model.dummyMangaUiModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
@@ -119,7 +121,7 @@ private fun MangaScreenContent(
 }
 
 @Composable
-private fun MangaScreenPreviewContent(result: UiState<List<MangaUiModel>>) {
+private fun MangaScreenPreviewContent(result: UiState<ImmutableList<MangaUiModel>>) {
     AniMangaTheme {
         MangaScreenContent(
             queryState = rememberTextFieldState(),
@@ -137,7 +139,7 @@ private fun MangaScreenPreviewContent(result: UiState<List<MangaUiModel>>) {
 @Preview(showBackground = true)
 @Composable
 private fun MangaScreenSuccessPreview() = MangaScreenPreviewContent(
-    UiState.Success(listOf(dummyMangaUiModel, dummyMangaUiModel.copy(id = 1)))
+    UiState.Success(persistentListOf(dummyMangaUiModel, dummyMangaUiModel.copy(id = 1)))
 )
 
 @Preview(showBackground = true)

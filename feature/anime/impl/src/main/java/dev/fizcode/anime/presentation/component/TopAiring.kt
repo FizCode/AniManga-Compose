@@ -18,11 +18,13 @@ import dev.fizcode.designsystem.component.card.MovieCardSimple
 import dev.fizcode.designsystem.component.shimmer.MovieCardSimpleShimmer
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 internal fun TopAiring(
     headerTitle: String,
-    cardItem: UiState<List<TopAiringUiModel>>,
+    cardItem: UiState<ImmutableList<TopAiringUiModel>>,
     onHeaderClick: () -> Unit,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit
 ) = when (cardItem) {
@@ -67,7 +69,7 @@ internal fun TopAiring(
 }
 
 @Composable
-private fun TopAiringPreviewContent(cardItem: UiState<List<TopAiringUiModel>>) {
+private fun TopAiringPreviewContent(cardItem: UiState<ImmutableList<TopAiringUiModel>>) {
     AniMangaTheme {
         TopAiring(
             headerTitle = "Top Airing ✨",
@@ -82,7 +84,7 @@ private fun TopAiringPreviewContent(cardItem: UiState<List<TopAiringUiModel>>) {
 @PreviewScreenSizes
 @Composable
 private fun TopAiringPreview() = TopAiringPreviewContent(
-    UiState.Success(List(5) { dummyTopAiringUiModel })
+    UiState.Success(List(5) { dummyTopAiringUiModel }.toImmutableList())
 )
 
 @Preview(showBackground = true)

@@ -17,6 +17,8 @@ import dev.fizcode.designsystem.component.card.EmptyCardComponent
 import dev.fizcode.designsystem.component.card.MovieCardSmall
 import dev.fizcode.designsystem.component.shimmer.MovieCardSmallShimmer
 import dev.fizcode.designsystem.theme.AniMangaTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import dev.fizcode.designsystem.theme.LocalTitleStyle
 
@@ -25,7 +27,7 @@ import dev.fizcode.designsystem.theme.LocalTitleStyle
  */
 @Composable
 internal fun BookmarkItemComponent(
-    cardItem: UiState<List<BookmarkUiModel>>,
+    cardItem: UiState<ImmutableList<BookmarkUiModel>>,
     emptyMessage: String,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     modifier: Modifier = Modifier
@@ -78,7 +80,7 @@ private fun BookmarkItemComponentPreview() {
     )
     AniMangaTheme {
         BookmarkItemComponent(
-            cardItem = UiState.Success(List(4) { bookmark.copy(mediaId = it) }),
+            cardItem = UiState.Success(List(4) { bookmark.copy(mediaId = it) }.toImmutableList()),
             emptyMessage = "",
             onCardClick = { _, _ -> }
         )
