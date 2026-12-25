@@ -7,6 +7,7 @@ internal object Constant {
     const val ERROR_RETRY = "Retry"
     const val FILTER_ICON = "Filter by year"
     const val FIRST_YEAR = 1990
+    const val MAX_LOADED_SEASONS = 8
     const val PLACEHOLDER = "Search"
     const val RESULT_LIMIT = 100
     const val SHIMMER_COUNT = 5

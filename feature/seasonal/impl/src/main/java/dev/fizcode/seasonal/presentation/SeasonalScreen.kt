@@ -29,11 +29,13 @@ import dev.fizcode.mal.util.Season
 import dev.fizcode.seasonal.presentation.component.SeasonTabs
 import dev.fizcode.seasonal.presentation.component.SeasonalHeader
 import dev.fizcode.seasonal.presentation.component.SeasonalListComponent
+import dev.fizcode.seasonal.presentation.model.SeasonRequest
 import dev.fizcode.seasonal.presentation.model.SeasonalIntent
 import dev.fizcode.seasonal.presentation.model.SeasonalUiModel
 import dev.fizcode.seasonal.presentation.model.SeasonalUiState
 import dev.fizcode.seasonal.presentation.model.dummySeasonalUiModel
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
@@ -145,11 +147,7 @@ private fun SeasonalScreenContent(
             ) { page ->
                 SeasonalListComponent(
                     modifier = Modifier.padding(horizontal = 16.dp),
-                    result = if (seasonOf(page) == uiState.season && yearOf(page) == uiState.year) {
-                        uiState.result
-                    } else {
-                        UiState.Loading
-                    },
+                    result = uiState.resultOf(SeasonRequest(seasonOf(page), yearOf(page))),
                     isFiltering = uiState.query.isNotEmpty(),
                     onCardClick = onCardClick,
                     onRetry = onRetry
@@ -168,7 +166,7 @@ private fun SeasonalScreenPreviewContent(result: UiState<ImmutableList<SeasonalU
                 season = Season.WINTER,
                 year = 2026,
                 years = persistentListOf(2027, 2026, 2025),
-                seasonal = result
+                loaded = persistentMapOf(SeasonRequest(Season.WINTER, 2026) to result)
             ),
             onSeasonSelect = { _, _ -> },
             onYearSelect = {},

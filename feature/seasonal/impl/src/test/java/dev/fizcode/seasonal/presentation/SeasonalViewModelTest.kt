@@ -10,6 +10,7 @@ import dev.fizcode.seasonal.domain.model.SeasonalDomainModel
 import dev.fizcode.seasonal.domain.repository.SeasonalRepository
 import dev.fizcode.seasonal.domain.usecase.FetchSeasonalAnimeUseCase
 import dev.fizcode.seasonal.presentation.mapper.SeasonalUiMapper
+import dev.fizcode.seasonal.presentation.model.SeasonRequest
 import dev.fizcode.seasonal.presentation.model.SeasonalIntent
 import dev.fizcode.seasonal.presentation.model.SeasonalUiModel
 import kotlinx.coroutines.runBlocking
@@ -19,7 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import dev.fizcode.common.settings.NsfwFilter
 import dev.fizcode.common.settings.NsfwFilterProvider
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class SeasonalViewModelTest {
 
@@ -49,8 +50,9 @@ class SeasonalViewModelTest {
         override fun getCurrentYear() = 2026
     }
 
+    private val filter = MutableStateFlow(NsfwFilter.SAFE)
     private val nsfwFilterProvider = object : NsfwFilterProvider {
-        override val nsfwFilter = flowOf(NsfwFilter.SAFE)
+        override val nsfwFilter = filter
     }
 
     private fun viewModel(
@@ -98,6 +100,40 @@ class SeasonalViewModelTest {
         vm.onIntent(SeasonalIntent.SelectSeason(Season.FALL, 2027))
 
         assertEquals(UiState.Empty, vm.awaitResult { it !is UiState.Loading && repository.requests.size == 2 })
+    }
+
+    @Test
+    fun `going back to a season does not load it again until the filter changes`() = runBlocking<Unit> {
+        val repository = FakeSeasonalRepository()
+        val vm = viewModel(repository, currentSeason = Season.SPRING)
+        vm.awaitResult { it is UiState.Success }
+        vm.onIntent(SeasonalIntent.SelectSeason(Season.WINTER, 2026))
+        vm.awaitResult { it is UiState.Success }
+
+        vm.onIntent(SeasonalIntent.SelectSeason(Season.SPRING, 2026))
+        assertTrue(vm.uiState.value.result is UiState.Success)
+        assertEquals(2, repository.requests.size)
+
+        filter.value = NsfwFilter.entries.first { it != NsfwFilter.SAFE }
+        vm.awaitResult { repository.requests.size == 3 && it is UiState.Success }
+        assertEquals(UiState.Loading, vm.uiState.value.resultOf(SeasonRequest(Season.WINTER, 2026)))
+    }
+
+    @Test
+    fun `only the seasons loaded last are kept`() = runBlocking<Unit> {
+        val vm = viewModel(FakeSeasonalRepository())
+        vm.awaitResult { it is UiState.Success }
+
+        val years = 2010..2018
+        years.forEach { year ->
+            vm.onIntent(SeasonalIntent.SelectSeason(Season.FALL, year))
+            vm.awaitResult { it is UiState.Success }
+        }
+
+        assertEquals(
+            years.drop(1).map { SeasonRequest(Season.FALL, it) },
+            vm.uiState.value.loaded.keys.toList()
+        )
     }
 
     @Test
