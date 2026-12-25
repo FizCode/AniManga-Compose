@@ -46,7 +46,7 @@ internal fun CastTabComponent(
     when (castUiModel) {
         is UiState.Loading -> {
             SectionContainerShimmer {
-                repeat(5) {
+                repeat(MediaDetailsConstant.CAST_PREVIEW_LIMIT) {
                     CastShimmer()
                 }
             }
@@ -72,8 +72,8 @@ internal fun CastTabComponent(
     when (staffUiModel) {
         is UiState.Loading -> {
             SectionContainerShimmer {
-                repeat(5) {
-                    StaffShimmer()
+                TwoColumns(List(MediaDetailsConstant.STAFF_PREVIEW_LIMIT) { it }) { _, itemModifier ->
+                    StaffShimmer(modifier = itemModifier)
                 }
             }
         }
@@ -83,10 +83,11 @@ internal fun CastTabComponent(
                 title = Constant.STAFF,
                 onMoreClick = onMoreStaffClick
             ) {
-                staffUiModel.data.forEach { data ->
+                TwoColumns(staffUiModel.data) { data, itemModifier ->
                     Staffs(
                         staffData = data,
-                        onCastImageClick = onCastImageClick
+                        onCastImageClick = onCastImageClick,
+                        modifier = itemModifier
                     )
                 }
             }
@@ -100,6 +101,21 @@ internal fun CastTabComponent(
         UnavailableNotice(message = MediaDetailsConstant.CAST_UNAVAILABLE, onRetry = onRetry)
     }
     Spacer(Modifier.height(4.dp))
+}
+
+/** Lays [items] out side by side in pairs. A last item without a pair keeps to the left half. */
+@Composable
+internal fun <T> TwoColumns(
+    items: List<T>,
+    itemContent: @Composable (item: T, modifier: Modifier) -> Unit
+) = items.chunked(2).forEach { pair ->
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        pair.forEach { item -> itemContent(item, Modifier.weight(1f)) }
+        if (pair.size == 1) Spacer(Modifier.weight(1f))
+    }
 }
 
 @Composable

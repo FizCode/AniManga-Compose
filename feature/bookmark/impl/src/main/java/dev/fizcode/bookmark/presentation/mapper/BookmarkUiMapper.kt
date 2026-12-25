@@ -3,11 +3,14 @@ package dev.fizcode.bookmark.presentation.mapper
 import dev.fizcode.bookmark.data.model.BookmarkDomainModel
 import dev.fizcode.bookmark.presentation.model.BookmarkUiModel
 import dev.fizcode.common.settings.MediaTitles
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 internal class BookmarkUiMapper {
 
-    internal fun mapToBookmarkUiModel(model: List<BookmarkDomainModel>) = model.map {
+    internal fun mapToBookmarkUiModel(
+        model: List<BookmarkDomainModel>
+    ): ImmutableList<BookmarkUiModel> = model.map {
         BookmarkUiModel(
             mediaId = it.mediaId,
             mediaType = it.mediaType,
@@ -23,7 +26,7 @@ internal class BookmarkUiMapper {
             studio = it.studio,
             genre = it.genres.toImmutableList()
         )
-    }
+    }.toImmutableList()
 
     private fun subTitle(
         mediaType: String,

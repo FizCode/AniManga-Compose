@@ -21,10 +21,12 @@ import dev.fizcode.search.presentation.model.dummySearchResultUiModel
 import dev.fizcode.search.util.Constant
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun SearchResultComponent(
-    result: UiState<List<SearchResultUiModel>>,
+    result: UiState<ImmutableList<SearchResultUiModel>>,
     query: String,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     modifier: Modifier = Modifier
@@ -77,7 +79,7 @@ private const val SHIMMER_COUNT = 5
 
 @Composable
 private fun SearchResultPreviewContent(
-    result: UiState<List<SearchResultUiModel>>,
+    result: UiState<ImmutableList<SearchResultUiModel>>,
     query: String = "Ble"
 ) {
     AniMangaTheme {
@@ -92,7 +94,7 @@ private fun SearchResultPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun SearchResultComponentPreview() = SearchResultPreviewContent(
-    UiState.Success(listOf(dummySearchResultUiModel, dummySearchResultUiModel.copy(id = 1)))
+    UiState.Success(persistentListOf(dummySearchResultUiModel, dummySearchResultUiModel.copy(id = 1)))
 )
 
 @Preview(showBackground = true)

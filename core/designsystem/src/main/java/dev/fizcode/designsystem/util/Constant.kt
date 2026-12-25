@@ -1,12 +1,9 @@
 package dev.fizcode.designsystem.util
 
-import dev.fizcode.designsystem.R
-
 internal object Constant {
 
-    val IMG_EMPTY_PATH = R.drawable.core_designsystem_img_empty_amico_1
     const val IMG_ERROR_DESC = "Error"
-    const val IMG_RESERVED_DESC = "Reserved Site"
+    const val IMG_EMPTY_DESC = "Empty"
     const val CLEAR_ICON = "Clear Icon"
     const val SEARCH_ICON = "Search Icon"
     const val RETRY = "Retry"

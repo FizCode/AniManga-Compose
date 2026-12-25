@@ -16,11 +16,13 @@ import dev.fizcode.designsystem.component.shimmer.MovieCardSmallShimmer
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 internal fun TopRanking(
     headerTitle: String,
-    cardItem: UiState<List<TopRankingUiModel>>,
+    cardItem: UiState<ImmutableList<TopRankingUiModel>>,
     onHeaderClick: () -> Unit,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit
 ) = when (cardItem) {
@@ -74,7 +76,7 @@ internal fun TopRanking(
 }
 
 @Composable
-private fun TopRankingPreviewContent(cardItem: UiState<List<TopRankingUiModel>>) {
+private fun TopRankingPreviewContent(cardItem: UiState<ImmutableList<TopRankingUiModel>>) {
     AniMangaTheme {
         TopRanking(
             headerTitle = "Top Ranking 🏆",
@@ -89,7 +91,7 @@ private fun TopRankingPreviewContent(cardItem: UiState<List<TopRankingUiModel>>)
 @PreviewScreenSizes
 @Composable
 private fun TopRankingPreview() = TopRankingPreviewContent(
-    UiState.Success(List(5) { dummyTopRankingUiModel })
+    UiState.Success(List(5) { dummyTopRankingUiModel }.toImmutableList())
 )
 
 @Preview(showBackground = true)

@@ -3,10 +3,11 @@ package dev.fizcode.seasonal.util
 internal object Constant {
 
     const val EMPTY_QUERY_RESULT = "No anime matches your search."
-    const val EMPTY_RESULT = "No anime found for this season."
+    const val EMPTY_RESULT = "No anime announced for this season yet."
     const val ERROR_RETRY = "Retry"
     const val FILTER_ICON = "Filter by year"
     const val FIRST_YEAR = 1990
+    const val MAX_LOADED_SEASONS = 8
     const val PLACEHOLDER = "Search"
     const val RESULT_LIMIT = 100
     const val SHIMMER_COUNT = 5

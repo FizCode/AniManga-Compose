@@ -51,6 +51,13 @@ class AnimeDetailsUiMapperTest {
     }
 
     @Test
+    fun `cast keeps the first five`() {
+        val result = mapper.mapToAnimeCastUiModel(List(10) { cast(it, "Main") })
+
+        assertEquals((0..4).toList(), result.map { it.characterId })
+    }
+
+    @Test
     fun `main role comparison ignores case`() {
         val result = mapper.mapToAnimeCastUiModel(listOf(cast(1, "Supporting"), cast(2, "MAIN")))
 
@@ -85,7 +92,7 @@ class AnimeDetailsUiMapperTest {
     }
 
     @Test
-    fun `staff joins positions and keeps first five`() {
+    fun `staff joins positions and keeps first six`() {
         val staff = List(12) {
             StaffDomainModel(
                 person = StaffDomainModel.Person(id = it, name = "Staff $it"),
@@ -95,8 +102,8 @@ class AnimeDetailsUiMapperTest {
 
         val result = mapper.mapToStaffUiModel(staff)
 
-        assertEquals(5, result.size)
-        assertEquals((0..4).toList(), result.map { it.staffId })
+        assertEquals(6, result.size)
+        assertEquals((0..5).toList(), result.map { it.staffId })
         assertEquals("Director, Script", result.first().role)
         assertEquals("Staff 0", result.first().name)
     }

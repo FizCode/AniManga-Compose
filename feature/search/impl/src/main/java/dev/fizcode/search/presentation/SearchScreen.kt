@@ -28,6 +28,7 @@ import dev.fizcode.search.presentation.model.SearchIntent
 import dev.fizcode.search.presentation.model.SearchUiState
 import dev.fizcode.search.presentation.model.dummySearchResultUiModel
 import dev.fizcode.search.util.Constant
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
@@ -103,7 +104,7 @@ private fun SearchScreenSuccessPreview() {
             uiState = SearchUiState(
                 query = "Ble",
                 result = UiState.Success(
-                listOf(
+                persistentListOf(
                     dummySearchResultUiModel,
                     dummySearchResultUiModel.copy(id = 1, title = "Baybled")
                 )

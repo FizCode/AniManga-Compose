@@ -11,9 +11,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fizcode.designsystem.component.chip.GenreChip
 import dev.fizcode.designsystem.theme.AniMangaTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
-internal fun GenreChips(genre: List<String>) = FlowRow(
+internal fun GenreChips(genre: ImmutableList<String>) = FlowRow(
     modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp),
@@ -30,7 +32,7 @@ internal fun GenreChips(genre: List<String>) = FlowRow(
 @Composable
 private fun GenreChipsPreview() {
     AniMangaTheme {
-        GenreChips(genre = listOf("Action", "Adventure", "Fantasy"))
+        GenreChips(genre = persistentListOf("Action", "Adventure", "Fantasy"))
     }
 }
 
@@ -39,7 +41,7 @@ private fun GenreChipsPreview() {
 private fun GenreChipsWrappedPreview() {
     AniMangaTheme {
         GenreChips(
-            genre = listOf("Action", "Adventure", "Award Winning", "Drama", "Fantasy", "Romance", "Suspense")
+            genre = persistentListOf("Action", "Adventure", "Award Winning", "Drama", "Fantasy", "Romance", "Suspense")
         )
     }
 }

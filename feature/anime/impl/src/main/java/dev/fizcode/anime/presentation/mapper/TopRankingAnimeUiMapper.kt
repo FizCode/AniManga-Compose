@@ -5,13 +5,14 @@ import dev.fizcode.anime.presentation.model.TopRankingUiModel
 import dev.fizcode.anime.util.Constant
 import dev.fizcode.common.media.AiringStatus
 import dev.fizcode.common.media.AnimeMediaType
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import dev.fizcode.common.settings.MediaTitles
 
 internal class TopRankingAnimeUiMapper {
 
     fun mapToTopRankingAnimeUiModel(domainModel: TopRankingDomainModel):
-            List<TopRankingUiModel> = domainModel.data.map { it.node.toUiData() }
+            ImmutableList<TopRankingUiModel> = domainModel.data.map { it.node.toUiData() }.toImmutableList()
 
     private fun TopRankingDomainModel.Node.toUiData() =
         TopRankingUiModel(

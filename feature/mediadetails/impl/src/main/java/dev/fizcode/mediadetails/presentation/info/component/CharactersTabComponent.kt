@@ -38,15 +38,21 @@ internal fun CharactersTabComponent(
 ) = Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     when {
         characters is UiState.Loading -> SectionContainerShimmer {
-            repeat(5) { StaffShimmer() }
+            TwoColumns(List(MediaDetailsConstant.CHARACTER_PREVIEW_LIMIT) { it }) { _, itemModifier ->
+                StaffShimmer(modifier = itemModifier)
+            }
         }
 
         characters is UiState.Success -> SectionContainer(
             title = Constant.CHARACTERS,
             onMoreClick = onMoreClick
         ) {
-            characters.data.forEach { character ->
-                CharacterRow(character = character, onClick = onCharacterClick)
+            TwoColumns(characters.data) { character, itemModifier ->
+                CharacterRow(
+                    character = character,
+                    onClick = onCharacterClick,
+                    modifier = itemModifier
+                )
             }
         }
 
@@ -61,9 +67,10 @@ internal fun CharactersTabComponent(
 @Composable
 internal fun CharacterRow(
     character: MangaCharacterUiModel,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) = Row(
-    modifier = Modifier.clickable { onClick() },
+    modifier = modifier.clickable { onClick() },
     horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
     AsyncImage(

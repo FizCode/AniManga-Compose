@@ -16,17 +16,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.util.base.shimmer
+import kotlin.math.roundToInt
 
 /**
- * Horizontally scrolling tabs, one per entry of [items]. The [selected] tab gets a highlighted pill.
+ * Horizontally scrolling tabs, one per entry of [items]. The [selected] tab gets a highlighted pill
+ * and is scrolled to the middle, so it stays in view when it is selected by swiping a pager.
  */
 @Composable
 fun <T> PillTabs(
@@ -36,10 +43,20 @@ fun <T> PillTabs(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scrollState = rememberScrollState()
+    val tabCenters = remember(items) { mutableStateMapOf<T, Int>() }
+    val selectedCenter = tabCenters[selected]
+
+    LaunchedEffect(selectedCenter) {
+        if (selectedCenter != null) {
+            scrollState.animateScrollTo(selectedCenter - scrollState.viewportSize / 2)
+        }
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
+            .horizontalScroll(scrollState)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -47,6 +64,9 @@ fun <T> PillTabs(
             val isSelected = item == selected
             Box(
                 modifier = Modifier
+                    .onPlaced {
+                        tabCenters[item] = it.positionInParent().x.roundToInt() + it.size.width / 2
+                    }
                     .clip(CircleShape)
                     .background(
                         if (isSelected) MaterialTheme.colorScheme.secondaryContainer

@@ -29,6 +29,7 @@ import dev.fizcode.anime.presentation.model.dummyTopRankingUiModel
 import dev.fizcode.anime.util.Constant
 import dev.fizcode.common.base.callhandler.UiState
 import dev.fizcode.designsystem.component.other.ErrorWithRetry
+import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
 
@@ -145,9 +146,9 @@ private fun AnimeScreenPreviewContent(uiState: AnimeUiState) {
 @Composable
 private fun AnimeScreenSuccessPreview() = AnimeScreenPreviewContent(
     AnimeUiState(
-        currentSeason = UiState.Success(List(6) { dummySeasonalUiModel }),
-        topAiring = UiState.Success(List(5) { dummyTopAiringUiModel }),
-        topRanking = UiState.Success(List(5) { dummyTopRankingUiModel })
+        currentSeason = UiState.Success(List(6) { dummySeasonalUiModel }.toImmutableList()),
+        topAiring = UiState.Success(List(5) { dummyTopAiringUiModel }.toImmutableList()),
+        topRanking = UiState.Success(List(5) { dummyTopRankingUiModel }.toImmutableList())
     )
 )
 

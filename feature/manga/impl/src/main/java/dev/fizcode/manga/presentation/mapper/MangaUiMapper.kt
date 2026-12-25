@@ -3,14 +3,15 @@ package dev.fizcode.manga.presentation.mapper
 import dev.fizcode.manga.domain.model.MangaDomainModel
 import dev.fizcode.manga.presentation.model.MangaUiModel
 import dev.fizcode.manga.util.Constant
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import java.util.Locale
 import dev.fizcode.common.settings.MediaTitles
 
 internal class MangaUiMapper {
 
-    fun mapToMangaUiModel(domainModel: MangaDomainModel): List<MangaUiModel> =
-        domainModel.items.map { it.toUiModel() }
+    fun mapToMangaUiModel(domainModel: MangaDomainModel): ImmutableList<MangaUiModel> =
+        domainModel.items.map { it.toUiModel() }.toImmutableList()
 
     private fun MangaDomainModel.Item.toUiModel() = MangaUiModel(
         id = id,
