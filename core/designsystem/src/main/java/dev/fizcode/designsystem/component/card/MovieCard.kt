@@ -21,13 +21,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +43,8 @@ import dev.fizcode.designsystem.theme.YellowGold
 import dev.fizcode.designsystem.util.Constant.Component
 import dev.fizcode.designsystem.util.base.shimmer
 import dev.fizcode.designsystem.util.highlightQuery
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Poster image with a shimmer placeholder that only animates until the image has loaded.
@@ -150,12 +152,6 @@ private fun CardText(
 
 /**
  * Compact vertical poster card (140dp wide): poster with rating chip overlay and a two-line centered title.
- *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param title media title, truncated after two lines.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardSimple(
@@ -194,15 +190,6 @@ fun MovieCardSimple(
 /**
  * Horizontal list-item card: 100dp square poster with rating chip, beside title, subtitle,
  * studio and a row of genre chips.
- *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param title media title, single line.
- * @param subTitle secondary info such as type, episode count and status.
- * @param studio studio name.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardSmall(
@@ -212,7 +199,7 @@ fun MovieCardSmall(
     title: String,
     subTitle: String,
     studio: String,
-    genre: List<String>,
+    genre: ImmutableList<String>,
     onCardClick: () -> Unit
 ) {
     MediaCardContainer(
@@ -256,14 +243,7 @@ fun MovieCardSmall(
 /**
  * Compact horizontal card: small poster beside title, rating, subtitle and genre chips.
  *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param title media title, truncated after two lines.
  * @param query search text; every case-insensitive match inside [title] is highlighted. Blank disables it.
- * @param rating rating text shown next to a gold star.
- * @param subTitle secondary info such as type, episode count and status.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  */
 @Composable
 fun MovieCardMedium(
@@ -272,7 +252,7 @@ fun MovieCardMedium(
     title: String,
     rating: String,
     subTitle: String,
-    genre: List<String>,
+    genre: ImmutableList<String>,
     onCardClick: () -> Unit,
     query: String = ""
 ) {
@@ -334,15 +314,6 @@ fun MovieCardMedium(
  * Large horizontal card (328dp wide): tall poster with rating chip, beside title, subtitle,
  * studio, a two-line synopsis and a row of genre chips.
  *
- * @param modifier modifier applied to the card.
- * @param posterPath poster image url, a shimmer is shown while it loads.
- * @param rating rating text shown in the [RatingChip] over the poster.
- * @param title media title, truncated after two lines.
- * @param subTitle secondary info such as type, episode count and status.
- * @param studio studio name.
- * @param synopsis short description, truncated after two lines.
- * @param genre genre names rendered through [GenreChip].
- * @param onCardClick invoked when the card is clicked.
  * @param query search text; every case-insensitive match inside [title] is highlighted. Blank disables it.
  */
 @Composable
@@ -354,7 +325,7 @@ fun MovieCardLarge(
     subTitle: String,
     studio: String,
     synopsis: String,
-    genre: List<String>,
+    genre: ImmutableList<String>,
     onCardClick: () -> Unit,
     query: String = ""
 ) {
@@ -428,7 +399,7 @@ private fun MovieCardSmallPreview() {
         subTitle = "TV | Episodes 12 | Finished",
         studio = "Toei Animation",
         rating = "5.00",
-        genre = listOf("Action", "Adventure", "Comedy"),
+        genre = persistentListOf("Action", "Adventure", "Comedy"),
         onCardClick = {}
     )
 }
@@ -441,7 +412,7 @@ private fun MovieCardMediumPreview() {
         title = "BLEACH: Sennen Kessen-hen",
         rating = "5.00",
         subTitle = "TV | Episodes 12 | Finished",
-        genre = listOf("Action", "Adventure", "Comedy"),
+        genre = persistentListOf("Action", "Adventure", "Comedy"),
         onCardClick = {}
     )
 }
@@ -456,7 +427,7 @@ private fun MovieCardLargeHighlightedPreview() {
         subTitle = "Wednesday, 23:00 (JST)",
         studio = "Toei Animation",
         rating = "5.00",
-        genre = listOf("Action", "Adventure", "Comedy"),
+        genre = persistentListOf("Action", "Adventure", "Comedy"),
         synopsis = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
         onCardClick = {}
     )
@@ -471,8 +442,10 @@ private fun MovieCardLargePreview() {
         subTitle = "TV | Episodes 12 | Finished",
         studio = "Toei Animation",
         rating = "5.00",
-        genre = listOf("Action", "Adventure", "Comedy"),
-        synopsis = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        genre = persistentListOf("Action", "Adventure", "Comedy"),
+        synopsis = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. " +
+            "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an " +
+            "unknown printer took a galley of type and scrambled it to make a type specimen book.",
         onCardClick = {}
     )
 }

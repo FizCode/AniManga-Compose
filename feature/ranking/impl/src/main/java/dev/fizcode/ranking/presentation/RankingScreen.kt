@@ -31,6 +31,8 @@ import dev.fizcode.ranking.presentation.model.RankingType
 import dev.fizcode.ranking.presentation.model.RankingUiModel
 import dev.fizcode.ranking.presentation.model.RankingUiState
 import dev.fizcode.ranking.presentation.model.dummyRankingUiModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -111,7 +113,7 @@ private fun RankingScreenContent(
 
 @Composable
 private fun RankingScreenPreviewContent(
-    result: UiState<List<RankingUiModel>>,
+    result: UiState<ImmutableList<RankingUiModel>>,
     query: String = ""
 ) {
     AniMangaTheme {
@@ -129,7 +131,7 @@ private fun RankingScreenPreviewContent(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun RankingScreenSuccessPreview() = RankingScreenPreviewContent(
-    UiState.Success(List(3) { dummyRankingUiModel.copy(id = it, rank = it + 1) })
+    UiState.Success(List(3) { dummyRankingUiModel.copy(id = it, rank = it + 1) }.toImmutableList())
 )
 
 @Preview(showBackground = true, showSystemUi = true)

@@ -12,13 +12,11 @@ class MemoryBenchmark {
     fun compareMemoryUsage() {
         println("=== Memory Benchmark (Iterations: $iterations) ===")
         
-        // Measure Channel
         val channelMemory = measureMemory {
             List(iterations) { Channel<String>(capacity = 1) }
         }
         println("Channel: ${String.format("%.2f", channelMemory / iterations.toDouble())} bytes/object")
 
-        // Measure SharedFlow
         val sharedFlowMemory = measureMemory {
             List(iterations) { MutableSharedFlow<String>() }
         }

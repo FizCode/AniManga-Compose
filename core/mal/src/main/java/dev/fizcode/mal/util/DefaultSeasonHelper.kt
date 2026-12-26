@@ -16,14 +16,10 @@ class DefaultSeasonHelper(
         get() = clock.now().toLocalDateTime(timeZone())
 
     override fun getCurrentSeason(): Season = when (localDate.month.number) {
-        12, 1, 2 -> Season.WINTER
-        3, 4, 5 -> Season.SPRING
-        6, 7, 8 -> Season.SUMMER
+        in 1..3 -> Season.WINTER
+        in 4..6 -> Season.SPRING
+        in 7..9 -> Season.SUMMER
         else -> Season.FALL
-    }
-
-    override fun getCurrentYearForSeason(): Int = localDate.run {
-        if (month.number == 1 || month.number == 2) year - 1 else year
     }
 
     override fun getCurrentYear(): Int = localDate.year

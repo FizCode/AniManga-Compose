@@ -21,7 +21,8 @@ internal object Constant {
 
         const val DESC_PAGE_1 = "This app is solely for studying programming about Android App."
         const val DESC_PAGE_2 = "All information about data and images are from MyAnimeList database."
-        const val DESC_PAGE_3 = "Without the Anilist API, the data in this app wouldn't come close to that of the MyAnimeList website."
+        const val DESC_PAGE_3 = "Without the Anilist API, the data in this app wouldn't come close to that of " +
+            "the MyAnimeList website."
         const val DESC_PAGE_4 = "Heartfelt thanks to MyAnimeList and Anilist for enabling access to the API."
     }
 

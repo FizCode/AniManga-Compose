@@ -29,8 +29,9 @@ import androidx.compose.ui.tooling.preview.Preview
 internal fun Staffs(
     staffData: AnimeStaffUiModel,
     onCastImageClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) = Row(
-    modifier = Modifier.clickable { onCastImageClick() },
+    modifier = modifier.clickable { onCastImageClick() },
     horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
     AsyncImage(
@@ -64,8 +65,8 @@ internal fun Staffs(
 }
 
 @Composable
-internal fun StaffShimmer() {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+internal fun StaffShimmer(modifier: Modifier = Modifier) {
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(8.dp))

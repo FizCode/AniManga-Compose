@@ -4,9 +4,6 @@ import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.ManagedVirtualDevice
 import org.gradle.kotlin.dsl.get
 
-/**
- * Configure project for Gradle managed devices
- */
 internal fun configureGradleManagedDevices(
     commonExtension: CommonExtension,
 ) {

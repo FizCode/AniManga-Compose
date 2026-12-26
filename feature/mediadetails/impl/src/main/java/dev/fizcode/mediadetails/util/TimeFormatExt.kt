@@ -1,24 +1,13 @@
 package dev.fizcode.mediadetails.util
 
-/**
- * Converts an integer (in seconds) into a properly pluralized formatted time string.
- *
- * Only non-zero time units (hours, minutes, seconds) are included.
- * Pluralization is handled (e.g., "1 hour" vs "2 hours").
- *
- * Examples:
- * - 1500 => "25 mins."
- * - 3600 => "1 hour"
- * - 3661 => "1 hour 1 min. 1 sec."
- * - 0    => "0 sec."
- *
- * @receiver Int The duration in seconds.
- * @return A human-readable formatted string.
- */
+private const val SECONDS_PER_MINUTE = 60
+private const val SECONDS_PER_HOUR = 3600
+
+/** Formats a duration in seconds with only its non-zero units, e.g. `1 hour 1 min. 1 sec.` or `25 mins.` */
 internal fun Int.toFormattedTime(): String {
-    val hours = this / 3600
-    val minutes = (this % 3600) / 60
-    val seconds = this % 60
+    val hours = this / SECONDS_PER_HOUR
+    val minutes = (this % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
+    val seconds = this % SECONDS_PER_MINUTE
 
     return listOfNotNull(
         formatUnit(hours, Constant.HOUR, Constant.HOURS).takeIf { hours > 0 },

@@ -24,7 +24,7 @@ import dev.fizcode.designsystem.util.Constant.Component
  * @param rating rating text, already formatted for display.
  */
 @Composable
-fun RatingChip(
+internal fun RatingChip(
     rating: String
 ) {
     Row(

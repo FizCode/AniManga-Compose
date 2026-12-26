@@ -18,11 +18,13 @@ import dev.fizcode.designsystem.component.card.MovieCardLarge
 import dev.fizcode.designsystem.component.shimmer.MovieCardLargeShimmer
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 internal fun CurrentSeason(
     headerTitle: String,
-    cardItem: UiState<List<SeasonalUiModel>>,
+    cardItem: UiState<ImmutableList<SeasonalUiModel>>,
     onHeaderClick: () -> Unit,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit
 ) = when (cardItem) {
@@ -71,7 +73,7 @@ internal fun CurrentSeason(
 }
 
 @Composable
-private fun CurrentSeasonPreviewContent(cardItem: UiState<List<SeasonalUiModel>>) {
+private fun CurrentSeasonPreviewContent(cardItem: UiState<ImmutableList<SeasonalUiModel>>) {
     AniMangaTheme {
         CurrentSeason(
             headerTitle = "Current Season ☀️",
@@ -86,7 +88,7 @@ private fun CurrentSeasonPreviewContent(cardItem: UiState<List<SeasonalUiModel>>
 @PreviewScreenSizes
 @Composable
 private fun CurrentSeasonPreview() = CurrentSeasonPreviewContent(
-    UiState.Success(List(5) { dummySeasonalUiModel })
+    UiState.Success(List(5) { dummySeasonalUiModel }.toImmutableList())
 )
 
 @Preview(showBackground = true)

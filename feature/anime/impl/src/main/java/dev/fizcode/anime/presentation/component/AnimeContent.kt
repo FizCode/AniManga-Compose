@@ -18,6 +18,7 @@ import dev.fizcode.anime.util.Constant
 import dev.fizcode.designsystem.component.card.MovieCardSmall
 import dev.fizcode.designsystem.icon.CustomIcon
 import dev.fizcode.designsystem.theme.AniMangaTheme
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun AnimeContent(
@@ -66,7 +67,7 @@ private fun AnimeContentPreview() {
                 subTitle = "TV | Episodes 12 | Finished",
                 studio = "Toei Animation",
                 rating = "5.00",
-                genre = listOf("Action", "Adventure", "Comedy"),
+                genre = persistentListOf("Action", "Adventure", "Comedy"),
                 onCardClick = {}
             )
         }

@@ -20,7 +20,6 @@ import dev.fizcode.designsystem.animation.AnimangaSearchIllustration
  * Placeholder of a search that has not been made yet: the animated search illustration, centered
  * (both axes, it fills the available space), with an optional description below it.
  *
- * @param modifier modifier applied to the root column.
  * @param desc message shown under the illustration, nothing is rendered when empty.
  * @see EmptyCardComponent for a search that found nothing.
  */

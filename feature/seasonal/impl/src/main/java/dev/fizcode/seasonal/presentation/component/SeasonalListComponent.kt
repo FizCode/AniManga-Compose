@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.fizcode.common.base.callhandler.UiState
+import dev.fizcode.designsystem.component.card.ComingSoonCardComponent
 import dev.fizcode.designsystem.component.card.EmptyCardComponent
 import dev.fizcode.designsystem.component.card.MovieCardLarge
 import dev.fizcode.designsystem.component.other.ErrorWithRetry
@@ -23,10 +24,12 @@ import dev.fizcode.seasonal.presentation.model.dummySeasonalUiModel
 import dev.fizcode.seasonal.util.Constant
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun SeasonalListComponent(
-    result: UiState<List<SeasonalUiModel>>,
+    result: UiState<ImmutableList<SeasonalUiModel>>,
     isFiltering: Boolean,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     onRetry: () -> Unit,
@@ -59,10 +62,11 @@ internal fun SeasonalListComponent(
         }
     }
 
-    is UiState.Empty -> EmptyCardComponent(
-        modifier = modifier,
-        desc = if (isFiltering) Constant.EMPTY_QUERY_RESULT else Constant.EMPTY_RESULT
-    )
+    is UiState.Empty -> if (isFiltering) {
+        EmptyCardComponent(modifier = modifier, desc = Constant.EMPTY_QUERY_RESULT)
+    } else {
+        ComingSoonCardComponent(modifier = modifier, desc = Constant.EMPTY_RESULT)
+    }
 
     is UiState.Error -> ErrorWithRetry(
         onRetry = onRetry,
@@ -74,7 +78,7 @@ internal fun SeasonalListComponent(
 
 @Composable
 private fun SeasonalListPreviewContent(
-    result: UiState<List<SeasonalUiModel>>,
+    result: UiState<ImmutableList<SeasonalUiModel>>,
     isFiltering: Boolean = false
 ) {
     AniMangaTheme {
@@ -90,7 +94,7 @@ private fun SeasonalListPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun SeasonalListComponentPreview() = SeasonalListPreviewContent(
-    UiState.Success(listOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
+    UiState.Success(persistentListOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
 )
 
 @Preview(showBackground = true)
@@ -108,4 +112,6 @@ private fun SeasonalListComponentEmptyFilterPreview() =
 
 @Preview(showBackground = true)
 @Composable
-private fun SeasonalListComponentErrorPreview() = SeasonalListPreviewContent(UiState.Error(message = "Something went wrong. Please try again."))
+private fun SeasonalListComponentErrorPreview() = SeasonalListPreviewContent(
+    UiState.Error(message = "Something went wrong. Please try again.")
+)

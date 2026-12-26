@@ -11,22 +11,10 @@ import kotlinx.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Processes a network or domain response and maps it to a standardized [DomainNetworkState].
- *
- * This function attempts to execute the given [response] lambda, and returns:
- * - [DomainNetworkState.Success] if the result is non-empty,
- * - [DomainNetworkState.Empty] if the result is considered empty (e.g., empty list, map, string, or null),
- * - [DomainNetworkState.ErrorNetwork] if an exception is thrown during execution.
- *
- * The function uses the following rules to determine if the result is "empty":
- * - `null` is considered empty
- * - `Collection` and `Map` types are considered empty if they have no elements
- * - `String` is considered empty if it is blank
- *
- * @param Response The type of the response returned by the [response] lambda.
- * @param response A lambda function that produces a value of type [Response].
- * @return A [DomainNetworkState] representing the outcome of the operation.
+ * Runs [response] and wraps it in [DomainNetworkState]: null, blank or empty results become
+ * [DomainNetworkState.Empty] and a thrown exception becomes a categorized [DomainNetworkState.ErrorNetwork].
  */
+@Suppress("TooGenericExceptionCaught")
 inline fun <Response> processResponse(response: () -> Response): DomainNetworkState<Response> =
     try {
         val result = response()
@@ -37,9 +25,6 @@ inline fun <Response> processResponse(response: () -> Response): DomainNetworkSt
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        /**
-         * Maps different exception types to their corresponding error types.
-         */
         val (type, code) = when (e) {
             is RedirectResponseException -> ErrorType.Redirect to e.response.status.value
             is ClientRequestException -> ErrorType.Client to e.response.status.value

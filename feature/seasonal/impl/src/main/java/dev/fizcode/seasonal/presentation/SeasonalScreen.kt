@@ -13,6 +13,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,11 +29,13 @@ import dev.fizcode.mal.util.Season
 import dev.fizcode.seasonal.presentation.component.SeasonTabs
 import dev.fizcode.seasonal.presentation.component.SeasonalHeader
 import dev.fizcode.seasonal.presentation.component.SeasonalListComponent
+import dev.fizcode.seasonal.presentation.model.SeasonRequest
 import dev.fizcode.seasonal.presentation.model.SeasonalIntent
 import dev.fizcode.seasonal.presentation.model.SeasonalUiModel
 import dev.fizcode.seasonal.presentation.model.SeasonalUiState
 import dev.fizcode.seasonal.presentation.model.dummySeasonalUiModel
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.androidx.compose.koinViewModel
 import dev.fizcode.designsystem.theme.AniMangaTheme
@@ -54,7 +62,9 @@ internal fun SeasonalScreen(
     SeasonalScreenContent(
         queryState = queryState,
         uiState = uiState,
-        onSeasonSelect = { seasonalViewModel.onIntent(SeasonalIntent.SelectSeason(it)) },
+        onSeasonSelect = { season, year ->
+            seasonalViewModel.onIntent(SeasonalIntent.SelectSeason(season, year))
+        },
         onYearSelect = { seasonalViewModel.onIntent(SeasonalIntent.SelectYear(it)) },
         onCardClick = onCardClick,
         onRetry = { seasonalViewModel.onIntent(SeasonalIntent.Retry) }
@@ -66,12 +76,36 @@ internal fun SeasonalScreen(
 private fun SeasonalScreenContent(
     queryState: TextFieldState,
     uiState: SeasonalUiState,
-    onSeasonSelect: (Season) -> Unit,
+    onSeasonSelect: (season: Season, year: Int) -> Unit,
     onYearSelect: (Int) -> Unit,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     onRetry: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val seasons = Season.entries
+    val firstYear = uiState.years.last()
+    val lastYear = uiState.years.first()
+    fun pageOf(season: Season, year: Int) = (year - firstYear) * seasons.size + season.ordinal
+    fun seasonOf(page: Int) = seasons[page % seasons.size]
+    fun yearOf(page: Int) = firstYear + page / seasons.size
+
+    val pagerState = rememberPagerState(initialPage = pageOf(uiState.season, uiState.year)) {
+        (lastYear - firstYear + 1) * seasons.size
+    }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }
+            .distinctUntilChanged()
+            .collect { onSeasonSelect(seasonOf(it), yearOf(it)) }
+    }
+
+    LaunchedEffect(uiState.season, uiState.year) {
+        val page = pageOf(uiState.season, uiState.year)
+        if (pagerState.settledPage != page && !pagerState.isScrollInProgress) {
+            pagerState.scrollToPage(page)
+        }
+    }
 
     Scaffold(
         modifier = Modifier
@@ -92,29 +126,39 @@ private fun SeasonalScreenContent(
                 }
             )
         },
-        // The bottom bar is already accounted for by the app's scaffold, only keep the status bar.
         contentWindowInsets = WindowInsets.statusBars
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
-        ) {
+        Column(modifier = Modifier.padding(innerPadding)) {
             Spacer(Modifier.height(8.dp))
-            SeasonTabs(selected = uiState.season, onSelect = onSeasonSelect)
-            Spacer(Modifier.height(8.dp))
-            SeasonalListComponent(
-                result = uiState.result,
-                isFiltering = uiState.query.isNotEmpty(),
-                onCardClick = onCardClick,
-                onRetry = onRetry
+            SeasonTabs(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                selected = seasonOf(pagerState.targetPage),
+                onSelect = { season ->
+                    scope.launch {
+                        pagerState.animateScrollToPage(pageOf(season, yearOf(pagerState.targetPage)))
+                    }
+                }
             )
+            Spacer(Modifier.height(8.dp))
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.Top
+            ) { page ->
+                SeasonalListComponent(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    result = uiState.resultOf(SeasonRequest(seasonOf(page), yearOf(page))),
+                    isFiltering = uiState.query.isNotEmpty(),
+                    onCardClick = onCardClick,
+                    onRetry = onRetry
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun SeasonalScreenPreviewContent(result: UiState<List<SeasonalUiModel>>) {
+private fun SeasonalScreenPreviewContent(result: UiState<ImmutableList<SeasonalUiModel>>) {
     AniMangaTheme {
         SeasonalScreenContent(
             queryState = rememberTextFieldState(),
@@ -122,9 +166,9 @@ private fun SeasonalScreenPreviewContent(result: UiState<List<SeasonalUiModel>>)
                 season = Season.WINTER,
                 year = 2026,
                 years = persistentListOf(2027, 2026, 2025),
-                seasonal = result
+                loaded = persistentMapOf(SeasonRequest(Season.WINTER, 2026) to result)
             ),
-            onSeasonSelect = {},
+            onSeasonSelect = { _, _ -> },
             onYearSelect = {},
             onCardClick = { _, _ -> },
             onRetry = {}
@@ -135,7 +179,7 @@ private fun SeasonalScreenPreviewContent(result: UiState<List<SeasonalUiModel>>)
 @Preview(showBackground = true)
 @Composable
 private fun SeasonalScreenSuccessPreview() = SeasonalScreenPreviewContent(
-    UiState.Success(listOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
+    UiState.Success(persistentListOf(dummySeasonalUiModel, dummySeasonalUiModel.copy(id = 1, rank = 2)))
 )
 
 @Preview(showBackground = true)

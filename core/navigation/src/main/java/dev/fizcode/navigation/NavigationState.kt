@@ -48,13 +48,7 @@ fun rememberNavigationState(
     }
 }
 
-/**
- * State holder for navigation.
- *
- * @param startRoute the start route. The user exits the app through this route.
- * @param topLevelRoute the currently selected top-level route.
- * @param backStacks the back stack of each top-level route.
- */
+/** The selected top-level route and the back stack of each one. The app is exited through [startRoute]. */
 class NavigationState(
     val startRoute: NavKey,
     topLevelRoute: MutableState<NavKey>,

@@ -21,13 +21,15 @@ import dev.fizcode.ranking.presentation.model.RankingUiModel
 import dev.fizcode.ranking.presentation.model.dummyRankingUiModel
 import dev.fizcode.ranking.util.Constant
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * The ranking list for each [UiState]. Every [query] match inside a card title is highlighted.
  */
 @Composable
 internal fun RankingListComponent(
-    result: UiState<List<RankingUiModel>>,
+    result: UiState<ImmutableList<RankingUiModel>>,
     query: String,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
     onRetry: () -> Unit,
@@ -83,7 +85,7 @@ private fun RankingError(
 
 @Composable
 private fun RankingListPreviewContent(
-    result: UiState<List<RankingUiModel>>,
+    result: UiState<ImmutableList<RankingUiModel>>,
     query: String = ""
 ) {
     AniMangaTheme {
@@ -99,13 +101,13 @@ private fun RankingListPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun RankingListComponentPreview() = RankingListPreviewContent(
-    UiState.Success(listOf(dummyRankingUiModel, dummyRankingUiModel.copy(id = 1, rank = 2)))
+    UiState.Success(persistentListOf(dummyRankingUiModel, dummyRankingUiModel.copy(id = 1, rank = 2)))
 )
 
 @Preview(showBackground = true)
 @Composable
 private fun RankingListComponentHighlightPreview() = RankingListPreviewContent(
-    UiState.Success(listOf(dummyRankingUiModel, dummyRankingUiModel.copy(id = 1, rank = 2))),
+    UiState.Success(persistentListOf(dummyRankingUiModel, dummyRankingUiModel.copy(id = 1, rank = 2))),
     query = "BLE"
 )
 

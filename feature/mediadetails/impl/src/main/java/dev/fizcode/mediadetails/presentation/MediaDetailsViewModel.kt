@@ -19,6 +19,7 @@ import dev.fizcode.mediadetails.presentation.model.MediaDetailsUiState
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
+@Suppress("LongParameterList")
 internal class MediaDetailsViewModel(
     private val mediaId: Int,
     mediaType: String,

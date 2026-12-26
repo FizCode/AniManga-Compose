@@ -1,6 +1,9 @@
 package dev.fizcode.mediadetails.util
 
 internal object Constant {
+    const val CAST_PREVIEW_LIMIT = 5
+    const val CHARACTER_PREVIEW_LIMIT = 6
+    const val STAFF_PREVIEW_LIMIT = 6
 
     const val ANILIST_TAG_URL = "https://anilist.co/search/anime?includedTags="
     const val ANILIST_MANGA_TAG_URL = "https://anilist.co/search/manga?includedTags="

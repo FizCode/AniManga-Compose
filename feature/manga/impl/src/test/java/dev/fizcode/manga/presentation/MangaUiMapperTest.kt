@@ -38,12 +38,21 @@ class MangaUiMapperTest {
     }
 
     @Test
-    fun `other tab matches everything except manga, doujinshi and one-shot`() {
-        assertTrue(MangaType.OTHER.matches("light_novel"))
+    fun `other tab matches everything without a tab of its own`() {
+        assertTrue(MangaType.OTHER.matches("manhua"))
+        assertFalse(MangaType.OTHER.matches("novel"))
+        assertFalse(MangaType.OTHER.matches("light_novel"))
         assertTrue(MangaType.OTHER.matches("manhwa"))
         assertFalse(MangaType.OTHER.matches("manga"))
         assertFalse(MangaType.OTHER.matches("doujinshi"))
         assertFalse(MangaType.OTHER.matches("one_shot"))
         assertTrue(MangaType.ALL.matches("anything"))
+    }
+
+    @Test
+    fun `novel tab matches novels and light novels`() {
+        assertTrue(MangaType.NOVEL.matches("novel"))
+        assertTrue(MangaType.NOVEL.matches("light_novel"))
+        assertFalse(MangaType.NOVEL.matches("manga"))
     }
 }

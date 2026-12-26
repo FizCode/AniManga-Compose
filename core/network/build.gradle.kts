@@ -53,7 +53,6 @@ dependencies {
 
     testImplementation(libs.junit)
 
-    // Chucker
     debugImplementation(libs.chucker.library)
     releaseImplementation(libs.chucker.library.no.op)
 }

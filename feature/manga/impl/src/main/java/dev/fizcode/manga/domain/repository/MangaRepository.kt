@@ -10,4 +10,9 @@ internal interface MangaRepository {
         limit: Int
     ): DomainNetworkState<MangaDomainModel>
 
+    suspend fun searchManga(
+        query: String,
+        limit: Int
+    ): DomainNetworkState<MangaDomainModel>
+
 }

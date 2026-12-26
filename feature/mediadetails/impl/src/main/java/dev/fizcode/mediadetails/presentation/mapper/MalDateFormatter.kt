@@ -23,10 +23,14 @@ internal object MalDateFormatter {
 
     private fun label(date: String): String {
         val parts = date.split("-")
-        val year = parts.getOrNull(0)?.takeIf { it.isNotBlank() } ?: return ""
+        val year = parts.getOrNull(0)?.takeIf { it.isNotBlank() }
         val month = parts.getOrNull(1)?.toIntOrNull()?.let { MONTHS.getOrNull(it - 1) }
-            ?: return year
-        val day = parts.getOrNull(2)?.toIntOrNull() ?: return "$month $year"
-        return "$month $day, $year"
+        val day = parts.getOrNull(2)?.toIntOrNull()
+        return when {
+            year == null -> ""
+            month == null -> year
+            day == null -> "$month $year"
+            else -> "$month $day, $year"
+        }
     }
 }

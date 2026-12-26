@@ -23,10 +23,12 @@ import dev.fizcode.manga.presentation.model.dummyMangaUiModel
 import dev.fizcode.manga.util.Constant
 import dev.fizcode.designsystem.theme.AniMangaTheme
 import dev.fizcode.designsystem.theme.LocalTitleStyle
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun MangaListComponent(
-    result: UiState<List<MangaUiModel>>,
+    result: UiState<ImmutableList<MangaUiModel>>,
     isFiltering: Boolean,
     onRetry: () -> Unit,
     onCardClick: (mediaType: String, mediaId: Int) -> Unit,
@@ -74,7 +76,7 @@ internal fun MangaListComponent(
 
 @Composable
 private fun MangaListPreviewContent(
-    result: UiState<List<MangaUiModel>>,
+    result: UiState<ImmutableList<MangaUiModel>>,
     isFiltering: Boolean = false
 ) {
     AniMangaTheme {
@@ -90,7 +92,7 @@ private fun MangaListPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun MangaListComponentPreview() = MangaListPreviewContent(
-    UiState.Success(listOf(dummyMangaUiModel, dummyMangaUiModel.copy(id = 1)))
+    UiState.Success(persistentListOf(dummyMangaUiModel, dummyMangaUiModel.copy(id = 1)))
 )
 
 @Preview(showBackground = true)
@@ -108,4 +110,6 @@ private fun MangaListComponentEmptyFilterPreview() =
 
 @Preview(showBackground = true)
 @Composable
-private fun MangaListComponentErrorPreview() = MangaListPreviewContent(UiState.Error(message = "Something went wrong. Please try again."))
+private fun MangaListComponentErrorPreview() = MangaListPreviewContent(
+    UiState.Error(message = "Something went wrong. Please try again.")
+)

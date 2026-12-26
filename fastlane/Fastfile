@@ -1,18 +1,3 @@
-# This file contains the fastlane.tools configuration
-# You can find the documentation at https://docs.fastlane.tools
-#
-# For a list of all available actions, check out
-#
-#     https://docs.fastlane.tools/actions
-#
-# For a list of all available plugins, check out
-#
-#     https://docs.fastlane.tools/plugins/available-plugins
-#
-
-# Uncomment the line if you want fastlane to automatically update itself
-# update_fastlane
-
 default_platform(:android)
 
 platform :android do
@@ -22,9 +7,24 @@ platform :android do
   end
 
 
+  desc "Runs Detekt on every module"
+  lane :detekt do
+    gradle(task: "detekt")
+  end
+
+  desc "Runs Android Lint on the dev release, failing on issues not in a module's lint-baseline.xml"
+  lane :lint do
+    gradle(task: "lintDevRelease")
+  end
+
   desc "Development Release"
   lane :devRelease do
     gradle(task: "clean assembleDevRelease")
+  end
+
+  desc "Builds the prod Play bundle, unsigned without the upload key, to check that it builds"
+  lane :prodBundle do
+    gradle(task: "bundleProdRelease")
   end
 
   desc "Build the signed Play bundle and check that it can be uploaded"
@@ -56,6 +56,33 @@ platform :android do
       skip_upload_metadata: true,
       skip_upload_images: true,
       skip_upload_screenshots: true
+    )
+  end
+
+  desc "Create the GitHub release and tag vX.Y.Z for the versionName, unless it already exists"
+  lane :github_release do
+    token = ENV["GITHUB_TOKEN"].to_s
+    UI.user_error!("Set GITHUB_TOKEN first") if token.empty?
+
+    repository = ENV["GITHUB_REPOSITORY"] || "FizCode/AniManga-Compose"
+    version = File.read("../app/build.gradle.kts")[/versionName\s*=\s*"([^"]+)"/, 1]
+    UI.user_error!("versionName not found in app/build.gradle.kts") if version.to_s.empty?
+    tag = "v#{version}"
+
+    if get_github_release(url: repository, version: tag, api_token: token)
+      UI.important("#{tag} is already released on GitHub, skipping. Bump versionName to release again.")
+      next
+    end
+
+    set_github_release(
+      repository_name: repository,
+      api_token: token,
+      tag_name: tag,
+      name: "AniManga Info #{version}",
+      # The commit CI just tested and built, so the tag points at exactly that code.
+      commitish: ENV["GITHUB_SHA"] || "master",
+      description: "Get it on [Google Play](https://play.google.com/store/apps/details?id=dev.fizcode.animanga).",
+      is_generate_release_notes: true
     )
   end
 

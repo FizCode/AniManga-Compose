@@ -88,7 +88,7 @@ private val IllustrationAccent = SolidColor(Color(0xFF0061A4))
  * @param accentColor replaces the illustration's blue accents. Defaults to the theme's primary color.
  */
 @Composable
-fun AnimangaSearchIllustration(
+internal fun AnimangaSearchIllustration(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     accentColor: Color = MaterialTheme.colorScheme.primary
